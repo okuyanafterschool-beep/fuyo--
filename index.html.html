@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>令和8年改正対応！ふるさと納税 限度額＆返礼品シミュレーター</title>
+<style>
+:root{
+  --navy:#14213d; --navy2:#1d2d50; --navy3:#2a3d66;
+  --orange:#f4842a; --orange2:#ff9f45; --gold:#e9b949; --gold2:#f6d27a;
+  --emerald:#12a37a; --emerald2:#20c997; --emerald-d:#0b7353;
+  --cream:#fff8ee; --paper:#fff; --ink:#1f2433; --muted:#6b7285; --line:#efe4d2; --red:#e2554a;
+  --shadow:0 10px 30px rgba(20,33,61,.10); --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  background:var(--cream);color:var(--ink);line-height:1.6;
+  background-image:radial-gradient(circle at 0% 0%,rgba(233,185,73,.16),transparent 35%),radial-gradient(circle at 100% 40%,rgba(18,163,122,.08),transparent 35%);
+  padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.wrap{max-width:480px;margin:0 auto;padding:0 14px 30px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+button{font-family:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== Header ===== */
+header.hero{margin:0 -14px;padding:16px 18px 0;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(165deg,var(--navy) 0%,var(--navy2) 55%,var(--navy3) 100%);border-radius:0 0 30px 30px;box-shadow:0 14px 36px rgba(20,33,61,.3)}
+header.hero .wave{position:absolute;inset:0;opacity:.13;pointer-events:none}
+.badges{display:flex;gap:8px;flex-wrap:wrap;position:relative}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px}
+.badge.ch{background:linear-gradient(90deg,var(--orange),var(--gold));color:var(--navy)}
+.badge.dl{background:rgba(226,85,74,.22);border:1px solid rgba(255,160,150,.5);color:#ffe3df}
+.badge.dl .dot{width:7px;height:7px;border-radius:50%;background:#ff7b6e;box-shadow:0 0 0 0 rgba(255,123,110,.7);animation:pulse 1.6s infinite}
+.hero h1{position:relative;font-size:23px;line-height:1.35;margin:12px 0 6px;font-weight:900}
+.hero h1 .s{display:block;font-size:14px;color:var(--gold2);letter-spacing:.04em}
+.hero h1 .hl{background:linear-gradient(transparent 62%,rgba(244,132,42,.55) 62%)}
+.hero p.sub{position:relative;margin:0;font-size:13px;color:#d6def0}
+.hero-illust{position:relative;display:block;width:100%;height:auto;margin-top:4px}
+
+/* ===== Cards ===== */
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-top:16px;border:1px solid #f3eadb}
+.card>h2{font-size:16.5px;margin:0 0 14px;display:flex;align-items:center;gap:9px;font-weight:900;color:var(--navy)}
+.card>h2 .step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--navy);color:var(--gold2);font-size:13px;flex:0 0 26px}
+.card>h2 .aside{margin-left:auto;font-size:11px;color:var(--muted);font-weight:700}
+.field{margin-top:18px}.field:first-of-type{margin-top:0}
+.label{font-size:13px;font-weight:800;color:var(--navy);display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.label small{font-size:11px;color:var(--muted);font-weight:600}
+
+.income-row{display:flex;align-items:center;gap:10px}
+.income-box{display:flex;align-items:baseline;gap:4px;background:#fff6e8;border:2px solid var(--gold);border-radius:14px;padding:4px 12px}
+.income-box input{width:92px;border:0;background:transparent;font-size:30px;font-weight:900;color:var(--navy);text-align:right;outline:none;padding:0;font-family:inherit}
+.income-box span{font-weight:800;color:var(--navy)}
+.stepper{display:flex;gap:6px;margin-left:auto}
+.stepper button{width:46px;height:46px;border-radius:13px;border:0;background:var(--navy);color:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.stepper button:active,.chip:active,.quick button:active{transform:scale(.95)}
+.hint{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:6px 0 0;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--orange) 0%,var(--gold) var(--p,50%),#eee4d4 var(--p,50%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:10px;background:#eee4d4}
+input[type=range]::-moz-range-progress{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--orange),var(--gold))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#fff;border:5px solid var(--orange);margin-top:-11px;box-shadow:0 3px 12px rgba(244,132,42,.45)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--orange)}
+input[type=range].green::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--emerald) 0%,var(--emerald2) var(--p,0%),#e4efe9 var(--p,0%))}
+input[type=range].green::-webkit-slider-thumb{border-color:var(--emerald);box-shadow:0 3px 12px rgba(18,163,122,.45)}
+input[type=range].green::-moz-range-progress{background:linear-gradient(90deg,var(--emerald),var(--emerald2))}
+input[type=range].green::-moz-range-thumb{border-color:var(--emerald)}
+input[type=range].navy::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--navy3) 0%,#5a73b0 var(--p,0%),#e5e9f3 var(--p,0%))}
+input[type=range].navy::-webkit-slider-thumb{border-color:var(--navy3)}
+input[type=range].navy::-moz-range-progress{background:#5a73b0}
+input[type=range].navy::-moz-range-thumb{border-color:var(--navy3)}
+.scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);padding:0 2px}
+
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips.c3{grid-template-columns:repeat(3,1fr)}
+.chips.c4{grid-template-columns:repeat(4,1fr)}
+.chip{display:flex;align-items:center;gap:8px;min-height:58px;padding:9px 10px;border-radius:14px;border:2px solid var(--line);background:#fffdf9;
+  font-size:12.5px;font-weight:800;color:var(--ink);text-align:left;cursor:pointer;line-height:1.3;transition:border-color .15s,background .15s,box-shadow .15s}
+.chip svg{flex:0 0 32px;width:32px;height:32px}
+.chip small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.chip.on{border-color:var(--orange);background:linear-gradient(135deg,#fff1de,#fff9ef);box-shadow:0 4px 14px rgba(244,132,42,.2)}
+.chip.on small{color:#b95d12}
+.chip.sm{min-height:44px;justify-content:center;text-align:center;font-size:12.5px;padding:6px}
+.sub-field{margin-top:12px;padding:12px;border-radius:14px;background:#f7f9fd;border:1px dashed #c9d3e8;display:none}
+.sub-field.show{display:block;animation:pop .25s ease}
+.sub-field .label{margin-bottom:2px}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#e3f7ef;color:var(--emerald-d)}
+.pill.warn{background:#fff1e0;color:#b95d12}.pill.ng{background:#ffe7e3;color:#c2392d}
+
+details.adv{margin-top:18px;border-radius:16px;border:2px solid #e5eaf4;background:#fbfcff;overflow:hidden}
+details.adv summary{list-style:none;cursor:pointer;padding:13px 14px;font-size:13.5px;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:8px}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary .tag{font-size:10.5px;background:var(--navy);color:var(--gold2);padding:2px 7px;border-radius:6px}
+details.adv summary .chev{margin-left:auto;transition:transform .2s}
+details.adv[open] summary .chev{transform:rotate(180deg)}
+details.adv .inner{padding:0 14px 14px}
+.adv-row{padding:12px 0;border-top:1px dashed #e2e7f1}
+.yen-input{display:flex;align-items:baseline;gap:4px}
+.yen-input input{width:130px;font-size:17px;font-weight:900;color:var(--navy);border:2px solid #dbe2ef;border-radius:10px;padding:6px 8px;text-align:right;font-family:inherit;outline:none;background:#fff}
+.yen-input input:focus,.income-box:focus-within{border-color:var(--orange)}
+.switch{position:relative;width:52px;height:30px;flex:0 0 52px}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;border-radius:30px;background:#cfd6e4;transition:.2s;cursor:pointer}
+.switch span::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.switch input:checked+span{background:var(--emerald)}
+.switch input:checked+span::after{transform:translateX(22px)}
+
+/* ===== Result ===== */
+.result{margin-top:18px;border-radius:26px;padding:20px 18px 18px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#1b2c53 0%,var(--navy) 55%,#0d172e 100%);box-shadow:0 18px 44px rgba(20,33,61,.38)}
+.result .glow{position:absolute;width:300px;height:300px;right:-110px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(233,185,73,.45),transparent 65%);pointer-events:none}
+.result .route{position:relative;display:flex;gap:6px;flex-wrap:wrap}
+.result .ribbon{display:inline-block;font-size:11.5px;font-weight:800;color:var(--navy);background:var(--gold2);padding:4px 10px;border-radius:8px}
+.result .ribbon.alt{background:rgba(255,255,255,.12);color:#e6ecf8;border:1px solid rgba(255,255,255,.2)}
+.result .cap{position:relative;margin:12px 0 0;font-size:14px;color:#cdd6ea;font-weight:800}
+.odo-wrap{position:relative;display:flex;align-items:flex-end;gap:2px;margin:4px 0 2px;color:var(--gold2);text-shadow:0 2px 18px rgba(233,185,73,.35)}
+.odo-wrap .yen{font-size:30px;font-weight:900;line-height:1;margin-bottom:6px}
+.odo-wrap .en{font-size:20px;font-weight:900;margin:0 0 6px 4px}
+.odo{display:flex;font-size:52px;font-weight:900;line-height:1;height:1em;letter-spacing:-.02em}
+.odo .d{display:inline-block;height:1em;overflow:hidden;width:.6em;text-align:center}
+.odo .d .strip{display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.2,1.25,.35,1)}
+.odo .d .strip span{height:1em;line-height:1em}
+.odo .c{width:.28em;text-align:center}
+.safe{position:relative;font-size:12px;color:#b9c4dc}
+.safe b{color:var(--gold2)}
+.kpis{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:10px 12px}
+.kpi .t{font-size:11px;color:#b9c4dc;font-weight:700;line-height:1.35}
+.kpi .v{font-size:23px;font-weight:900;color:#fff;line-height:1.3}
+.kpi .v small{font-size:13px}
+.kpi.em .v{color:#6ff0c3}.kpi.go .v{color:var(--gold2)}
+.kpi.bad .v{color:#ffb2a8}
+.kpi.full{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.kpi.full svg{flex:0 0 40px;width:40px;height:40px}
+.split{position:relative;margin-top:12px}
+.split .bar{display:flex;height:12px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.1)}
+.split .bar i{display:block;height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.split .lg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:#cdd6ea;margin-top:6px}
+.split .lg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;background:var(--c)}
+.alert-box{position:relative;margin-top:12px;font-size:12px;padding:9px 11px;border-radius:12px;display:none;line-height:1.5}
+.alert-box.show{display:block;animation:pop .25s ease}
+.alert-box.red{background:rgba(226,85,74,.18);border:1px solid rgba(226,85,74,.5);color:#ffdcd6}
+.alert-box.gold{background:rgba(233,185,73,.15);border:1px solid rgba(233,185,73,.45);color:#fbe9bd}
+.res-actions{position:relative;display:flex;gap:8px;margin-top:14px}
+.res-actions button{flex:1;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+.res-actions button.pri{background:linear-gradient(90deg,var(--orange),var(--gold));border:0;color:var(--navy)}
+
+/* ===== Charts ===== */
+.seg{display:flex;background:#eef1f7;border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;min-height:38px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(20,33,61,.12)}
+.chart svg{display:block;width:100%;height:auto}
+.chart .cap2{font-size:12px;color:#41485a;margin:6px 0 0;line-height:1.55}
+.chart .cap2 b{color:var(--navy)}
+.mv{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+
+/* ===== Progress ===== */
+.gauge-head{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.gauge{position:relative;height:28px;border-radius:14px;background:#eef3f0;overflow:hidden;margin:12px 0 4px;border:1px solid #dfe9e4}
+.gauge .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:14px;background:linear-gradient(90deg,var(--emerald),var(--emerald2));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.gauge .fill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 8px,transparent 8px 16px);animation:stripe 1.2s linear infinite}
+.gauge .safe-mk{position:absolute;top:0;bottom:0;width:2px;background:rgba(20,33,61,.35)}
+.gauge .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--navy);text-shadow:0 1px 0 #fff}
+.gauge.over .fill{background:linear-gradient(90deg,#f08a5d,var(--red))}
+.quick{display:flex;gap:6px;margin-top:8px}
+.quick button{flex:1;min-height:42px;border-radius:11px;border:2px solid #cdebe0;background:#fff;color:#0d7a5c;font-weight:800;font-size:12.5px;cursor:pointer}
+.remain{margin-top:14px;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#e8fbf3,#fff7e6);border:2px dashed var(--emerald)}
+.remain svg{flex:0 0 52px}
+.remain .t{font-size:12px;color:var(--muted);font-weight:800}
+.remain .v{font-size:27px;font-weight:900;color:var(--emerald);line-height:1.2}
+.remain .v .s{display:block;font-size:13px;color:var(--navy)}
+.remain.done{border-color:var(--orange);background:linear-gradient(135deg,#fff3e2,#fff)}.remain.done .v{color:var(--orange)}
+.remain.over{border-color:var(--red);background:#fff1ef}.remain.over .v{color:var(--red)}
+
+.log{margin-top:16px;border-top:1px dashed #e2e7f1;padding-top:14px}
+.log-form{display:grid;grid-template-columns:1fr 110px 54px;gap:6px}
+.log-form input{min-width:0;height:44px;border-radius:11px;border:2px solid #dbe2ef;padding:0 10px;font-size:14px;font-family:inherit;outline:none}
+.log-form input:focus{border-color:var(--emerald)}
+.log-form button{border:0;border-radius:11px;background:var(--emerald);color:#fff;font-weight:900;font-size:13px;cursor:pointer}
+.log ul{list-style:none;margin:8px 0 0;padding:0}
+.log li{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px dashed #edf0f6;font-size:13px;animation:slidein .3s ease both}
+.log li .nm{flex:1;font-weight:800;color:var(--navy)}
+.log li .am{font-weight:900}
+.log li button{width:32px;height:32px;border-radius:9px;border:0;background:#f2f4f9;color:var(--muted);font-size:15px;cursor:pointer}
+.log .sum{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--navy);margin-top:8px}
+
+/* ===== Combo ===== */
+.genres{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.genre{border:2px solid transparent;background:#fff8ec;border-radius:14px;padding:6px 2px 5px;text-align:center;font-size:11px;font-weight:800;color:var(--muted);cursor:pointer;transition:.15s;position:relative}
+.genre svg{width:34px;height:34px;display:block;margin:0 auto 1px}
+.genre.on{border-color:var(--orange);color:#b95d12;background:#fff1de}
+.genre.on::after{content:"♥";position:absolute;top:2px;right:6px;color:var(--orange);font-size:11px}
+.combo{border-radius:18px;overflow:hidden;border:2px solid var(--gold);background:#fffdf8;margin-top:10px}
+.combo-head{padding:14px;color:#fff;display:flex;align-items:center;gap:10px;position:relative;overflow:hidden}
+.combo-head::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12)}
+.combo-head svg{flex:0 0 46px;width:46px;height:46px;background:rgba(255,255,255,.2);border-radius:14px;padding:4px}
+.combo-head .tier{font-size:11px;font-weight:800;opacity:.92}
+.combo-head .name{font-size:18px;font-weight:900;line-height:1.3}
+.t1{background:linear-gradient(120deg,#f4842a,#f6b24a)}.t2{background:linear-gradient(120deg,#0f9a72,#3cc79b)}
+.t3{background:linear-gradient(120deg,#a83a2b,#e9864a)}.t4{background:linear-gradient(120deg,#14213d,#3d5590)}
+.combo ul{list-style:none;margin:0;padding:4px 12px}
+.combo li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);animation:slidein .35s ease both}
+.combo li:last-child{border-bottom:0}
+.combo li>svg{flex:0 0 42px;width:42px;height:42px;background:#fff6e8;border-radius:12px;padding:4px}
+.combo li .n{flex:1;font-size:13.5px;font-weight:800;line-height:1.35}
+.combo li .n small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.combo li .tags{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap}
+.combo li .tags i{font-style:normal;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:5px;background:#eef2fa;color:var(--navy3)}
+.combo li .tags i.f{background:#e5f3ff;color:#1f6fb2}.combo li .tags i.s{background:#f1e9ff;color:#6a3fb5}.combo li .tags i.q{background:#e3f7ef;color:var(--emerald-d)}
+.combo li .p{font-size:14px;font-weight:900;color:var(--navy);white-space:nowrap;text-align:right}
+.combo li .p small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.combo-foot{padding:12px 14px;background:#fff4e0}
+.combo-foot .row{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;color:var(--navy)}
+.combo-foot .tot{font-size:22px;font-weight:900;color:var(--orange)}
+.combo-foot .meter{height:8px;border-radius:6px;background:#f3e3c6;overflow:hidden;margin-top:6px}
+.combo-foot .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .5s}
+.combo-warn{font-size:11.5px;color:#1f6fb2;background:#eef7ff;border-radius:10px;padding:7px 10px;margin:10px 12px 0}
+.combo-empty{text-align:center;padding:22px 10px;font-weight:800;color:var(--navy)}
+.combo-empty svg{width:72px;height:72px}
+.mini{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6}
+
+/* ===== Timeline / tips ===== */
+.tl{position:relative;margin:4px 0 0;padding:0 0 0 22px;list-style:none}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(var(--red),var(--orange),var(--emerald),var(--navy3))}
+.tl li{position:relative;padding:0 0 14px}
+.tl li::before{content:"";position:absolute;left:-19px;top:5px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--c,var(--navy3))}
+.tl li.now::before{background:var(--c);box-shadow:0 0 0 5px rgba(226,85,74,.18)}
+.tl .dt{font-size:12px;font-weight:900;color:var(--c,var(--navy3))}
+.tl .tt{font-size:13.5px;font-weight:900;color:var(--navy)}
+.tl .ds{font-size:12px;color:#4c5366}
+.tips{display:grid;gap:10px}
+.tip{display:flex;gap:10px;padding:12px;border-radius:15px;background:#f7f9fd;border:1px solid #e5eaf4}
+.tip>svg{flex:0 0 34px;width:34px;height:34px}
+.tip h3{margin:0 0 3px;font-size:13.5px;color:var(--navy);font-weight:900}
+.tip p{margin:0;font-size:12.5px;color:#41485a}
+.tip.alert{background:#fff2ef;border-color:#f6c9c1}.tip.alert h3{color:#c2392d}
+.tip.good{background:#eefaf5;border-color:#c5eadb}
+.checklist{list-style:none;padding:0;margin:8px 0 0}
+.checklist li{display:flex;align-items:flex-start;gap:9px;padding:9px 0;font-size:12.5px;cursor:pointer;user-select:none;border-bottom:1px dashed #d8e9e0}
+.checklist li:last-child{border-bottom:0}
+.checklist .box{flex:0 0 22px;height:22px;border-radius:7px;border:2px solid #9fb9ad;display:grid;place-items:center;background:#fff;transition:.15s}
+.checklist li.on .box{background:var(--emerald);border-color:var(--emerald)}
+.checklist li.on .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.os-res{margin-top:8px;font-size:12.5px;font-weight:800;padding:9px 11px;border-radius:11px;background:#eef2fa;color:var(--navy)}
+.os-res.ok{background:#d9f5e9;color:var(--emerald-d)}.os-res.ng{background:#ffe9e5;color:#c2392d}
+.cnt{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--navy)}
+.cnt button{width:38px;height:38px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+.cnt .c{min-width:30px;text-align:center;font-size:20px}
+
+details.faq{border-bottom:1px dashed #e2e7f1}
+details.faq summary{list-style:none;cursor:pointer;padding:12px 0;font-size:13.5px;font-weight:900;color:var(--navy);display:flex;gap:8px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"Q";flex:0 0 22px;height:22px;border-radius:7px;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:12px}
+details.faq p{margin:0 0 12px 30px;font-size:12.5px;color:#41485a}
+
+table.dt{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+table.dt td{padding:7px 2px;border-bottom:1px dashed #e2e7f1}
+table.dt td:last-child{text-align:right;font-weight:900;color:var(--navy)}
+table.dt tr.hd td{text-align:left!important;color:var(--orange)!important;font-weight:900;color:var(--muted);font-size:11px;padding-top:12px}
+
+footer{margin-top:22px;font-size:11px;color:var(--muted);line-height:1.75}
+footer b{color:var(--navy)}
+
+/* sticky bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(20,33,61,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;
+  transform:translateY(110%);transition:transform .3s ease;box-shadow:0 -8px 24px rgba(0,0,0,.2)}
+.sticky.show{transform:none}
+.sticky .in{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.sticky .b{flex:1}
+.sticky .t{font-size:10.5px;color:#b9c4dc;font-weight:700}
+.sticky .v{font-size:19px;font-weight:900;color:var(--gold2);line-height:1.2}
+.sticky .v.g{color:#6ff0c3}
+.sticky a{flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:900;color:var(--navy);background:linear-gradient(90deg,var(--orange),var(--gold));padding:10px 14px;border-radius:12px}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:800;z-index:60;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:70;pointer-events:none;border-radius:2px;animation:fall 1.8s ease-in forwards}
+
+
+/* ===== v5: details / shop links / X ===== */
+.dtl-card{padding:0;overflow:hidden}
+details.dtl summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:16px 18px;font-size:14px;font-weight:900;color:var(--navy);line-height:1.45}
+details.dtl summary::-webkit-details-marker{display:none}
+details.dtl .dtl-t{flex:1}
+details.dtl .dtl-chev{flex:0 0 32px;height:32px;border-radius:10px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-size:12px;transition:transform .25s}
+details.dtl[open] .dtl-chev{transform:rotate(180deg);background:var(--orange);color:#fff}
+details.dtl .dtl-in{padding:0 18px 18px;animation:pop .25s ease}
+.combo li{flex-wrap:wrap}
+.shop{display:flex;gap:6px;flex:1 1 100%;margin:2px 0 0;min-width:0}
+.shop a{flex:1 1 0;min-width:0;justify-content:center;text-align:center;white-space:normal!important;font-size:10.5px!important;padding:4px 6px!important;line-height:1.3}
+.shop a{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:9px;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}
+.shop a.rk{background:#fdecea;color:#bf0000;border:1px solid #f5c2bd}
+.shop a.ch{background:#eaf6ef;color:#0b7353;border:1px solid #bfe3cf}
+.shop a:active{transform:scale(.96)}
+.res-actions{flex-wrap:wrap}
+.res-actions button.xbtn{background:#000;border-color:#000;color:#fff}
+.res-actions button.pri{flex-basis:100%}
+/* ===== v4: insurance / jobs ===== */
+.lmode{display:none;margin-top:10px}
+.lmode.show{display:block;animation:pop .25s ease}
+#lifeSeg button{font-size:12px}
+.lc-lead{font-size:12px;color:#41485a;margin:0 0 6px;line-height:1.6}
+.lc-tip{font-size:11.5px;background:#f2f5fb;border-radius:9px;padding:6px 9px;color:var(--navy3);margin-bottom:8px}
+.lc-young{font-size:12px;background:#e3f7ef;color:var(--emerald-d);border-radius:10px;padding:8px 10px;margin-bottom:8px;line-height:1.5}
+.lc-grp{border:1.5px solid #e2e7f1;border-radius:13px;padding:9px 10px;margin-top:8px;background:#fff}
+.lc-h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:var(--navy)}
+.lc-ic{flex:0 0 20px;height:20px;border-radius:6px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-size:11px}
+.lc-s{margin-left:auto;color:var(--orange);font-size:14px}
+.lc-in{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:4px 8px;margin-top:7px}
+.lc-in span{font-size:11.5px;font-weight:800;color:var(--muted)}
+.lc-in input{height:42px;border-radius:10px;border:2px solid #dbe2ef;padding:0 10px;font-size:16px;font-weight:900;color:var(--navy);text-align:right;font-family:inherit;outline:none;min-width:0}
+.lc-in input:focus{border-color:var(--orange)}
+.lc-in em{grid-column:2;font-style:normal;font-size:11px;font-weight:800;color:var(--emerald-d);text-align:right;min-height:0}
+.lc-in em:empty{display:none}
+.lc-total{margin-top:10px;border-radius:13px;background:linear-gradient(135deg,#14213d,#2a3d66);color:#fff;padding:11px 13px}
+.lt-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:800}
+.lt-row b{font-size:22px;color:var(--gold2)}
+.lt-row.sub b{font-size:16px;color:#6ff0c3}
+.lt-note{font-size:10.5px;color:#b9c4dc;margin-top:3px}
+#lifeCalc details.faq summary{font-size:12.5px;padding:10px 0}
+.jobs{margin-top:10px}
+.addjob{width:100%;min-height:46px;border-radius:13px;border:2px dashed #b9c4dc;background:#f7f9fd;color:var(--navy);font-weight:900;font-size:13px;cursor:pointer}
+.addjob:active{transform:scale(.98)}
+.job{border:2px solid #dfe5f1;border-radius:14px;padding:10px;margin-bottom:8px;background:#fbfcff;animation:pop .25s ease}
+.job-h{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--navy);margin-bottom:6px}
+.job-del{width:32px;height:32px;border-radius:9px;border:0;background:#eef1f7;color:var(--muted);font-size:16px;cursor:pointer}
+.job select{width:100%;height:42px;border-radius:10px;border:2px solid #dbe2ef;font-size:13px;font-family:inherit;padding:0 8px;background:#fff;color:var(--navy);font-weight:700}
+.job-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.job-g label span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:2px}
+.job-g input{width:100%;height:42px;border-radius:10px;border:2px solid #dbe2ef;padding:0 8px;font-size:15px;font-weight:900;color:var(--navy);text-align:right;font-family:inherit;outline:none}
+.job-g input:focus{border-color:var(--orange)}
+.jobsum{margin-top:8px;font-size:12.5px;color:var(--navy);background:#fff6e8;border-radius:10px;padding:8px 10px}
+.jobsum b{font-size:16px;color:var(--orange)}
+.jobsum small{display:block;color:var(--muted)}
+/* ===== v3: doc guide / family builder ===== */
+.label{flex-wrap:wrap;row-gap:4px}
+.label>span:first-child{flex:1 1 180px}
+.chip.sm{flex-direction:column;gap:0;line-height:1.25}
+.chip.sm small{margin-top:0}
+#docSeg button{font-size:11.5px;padding:0 2px;min-height:36px}
+
+.src{flex:0 0 auto;font-size:10px;font-weight:800;color:#b95d12;background:#fff1de;border:1px solid #f6c88f;padding:1px 7px;border-radius:999px;white-space:nowrap}
+details.docguide{margin:0 0 16px;border-radius:16px;background:linear-gradient(135deg,#fff7ea,#fffdf8);border:2px solid #f3d9a8;overflow:hidden}
+details.docguide summary{list-style:none;cursor:pointer;padding:12px;display:flex;align-items:center;gap:10px}
+details.docguide summary::-webkit-details-marker{display:none}
+details.docguide summary>svg{flex:0 0 38px;width:38px;height:38px}
+details.docguide summary b{font-size:14px;color:var(--navy)}
+details.docguide summary small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+details.docguide summary .chev{margin-left:auto;transition:transform .2s}
+details.docguide[open] summary .chev{transform:rotate(180deg)}
+details.docguide .inner{padding:0 12px 12px}
+.docsvg{display:block;width:100%;height:auto;margin:2px 0 8px}
+ol.docmap{list-style:none;margin:0;padding:0}
+ol.docmap li{display:flex;gap:9px;padding:8px 0;border-bottom:1px dashed #efdcb8;font-size:12px;color:#41485a;line-height:1.55}
+ol.docmap li:last-child{border-bottom:0}
+ol.docmap .no{flex:0 0 22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;font-size:11.5px;display:grid;place-items:center;margin-top:1px}
+ol.docmap b{color:var(--navy)}
+details.famb{margin-top:10px;border-radius:14px;border:2px solid #dfe5f1;background:#fbfcff;overflow:hidden}
+details.famb summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--navy)}
+details.famb summary::-webkit-details-marker{display:none}
+details.famb summary .fs-ttl{flex:1;line-height:1.45}
+details.famb summary .fs-btn{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#fff;background:var(--navy);padding:6px 10px;border-radius:9px}
+details.famb[open] summary .fs-btn{background:var(--orange)}
+.famb-in{padding:0 12px 12px}
+.famb-lead{font-size:12px;color:#4c5366;margin:0 0 4px}
+.frow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed #e2e7f1}
+.frow .fl{flex:1;font-size:13px;color:var(--navy);line-height:1.35}
+.frow .fl small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.frow .fl .pill{margin-top:3px}
+.frow.has .fl b{color:#b95d12}
+.ctr{display:flex;align-items:center;gap:6px}
+.ctr button{width:38px;height:38px;border-radius:10px;border:0;background:#e9edf6;color:var(--navy);font-size:19px;font-weight:900;cursor:pointer}
+.ctr button[data-d="1"]{background:var(--navy);color:#fff}
+.ctr .c{min-width:20px;text-align:center;font-size:19px;font-weight:900;color:var(--navy)}
+.u16box{margin-top:6px;padding:11px 12px;border-radius:12px;background:#eefaf5;border:1px solid #c5eadb;font-size:12px;color:#2f4a40;line-height:1.6}
+.u16box>b:first-child{display:block;color:var(--emerald-d);font-size:13px;margin-bottom:3px}
+.u16box ul{margin:5px 0 4px;padding-left:18px}
+.u16effect{display:block;margin-top:4px;font-weight:700;color:var(--navy)}
+.byear{margin-top:10px;padding:11px 12px;border-radius:12px;background:#fff;border:1px dashed #c9d3e8}
+.byear label{display:block;font-size:12.5px;color:var(--navy);margin-bottom:6px}
+.byear select{width:100%;height:44px;border-radius:10px;border:2px solid #dbe2ef;font-size:15px;font-family:inherit;padding:0 10px;background:#fff;color:var(--navy);font-weight:800}
+.byear-res{margin-top:8px;font-size:12.5px;color:#4c5366;line-height:1.6}
+.byear-res .go{color:var(--orange)}
+.byear-res .warn{color:#b95d12}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+@keyframes stripe{to{background-position:32px 0}}
+@keyframes slidein{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,123,110,.7)}70%{box-shadow:0 0 0 8px rgba(255,123,110,0)}100%{box-shadow:0 0 0 0 rgba(255,123,110,0)}}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.7}}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-8px)}}
+.fl1{animation:floaty 3.2s ease-in-out infinite}.fl2{animation:floaty 3.6s ease-in-out .4s infinite}.fl3{animation:floaty 3s ease-in-out .8s infinite}
+.steam{animation:steam 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===================== SVG SPRITES ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-rice" viewBox="0 0 48 48"><path d="M8 22h32c0 10-7 18-16 18S8 32 8 22z" fill="#2a4a8c"/><path d="M11 22c0-7 6-12 13-12s13 5 13 12z" fill="#fff" stroke="#e3dccd" stroke-width="1.5"/><g fill="#efe6d3"><ellipse cx="18" cy="16" rx="1.6" ry="1"/><ellipse cx="24" cy="13" rx="1.6" ry="1"/><ellipse cx="29" cy="17" rx="1.6" ry="1"/><ellipse cx="22" cy="19" rx="1.6" ry="1"/></g><path d="M14 30c3 2 6 3 10 3s7-1 10-3" stroke="#e9b949" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-meat" viewBox="0 0 48 48"><path d="M10 20c0-7 8-12 16-11s14 7 12 15-9 15-18 14S10 28 10 20z" fill="#e2554a"/><path d="M14 22c2-5 8-8 13-7M16 29c4 2 10 2 15-2M22 34c3 0 6-1 8-3" stroke="#f7c3b8" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M10 20c0-7 8-12 16-11s14 7 12 15" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 48 48"><path d="M6 22c6-9 18-12 28-6l8-5-2 11 2 11-8-5C24 34 12 31 6 22z" fill="#3a8fd6"/><path d="M6 22c6 5 16 8 28 6" fill="#9fd1f5"/><circle cx="14" cy="20" r="2" fill="#14213d"/><g fill="#f4842a"><circle cx="34" cy="38" r="3"/><circle cx="40" cy="39" r="3"/><circle cx="37" cy="34" r="3"/></g><g fill="#ffd3a8"><circle cx="33" cy="37" r="1"/><circle cx="39" cy="38" r="1"/><circle cx="36" cy="33" r="1"/></g></symbol>
+  <symbol id="i-fruit" viewBox="0 0 48 48"><path d="M24 12c-6-1-11 3-12 9-2 10 5 18 12 18s14-8 12-18c-1-6-6-10-12-9z" fill="#ffb0a0"/><path d="M24 12c-3 6-3 18 0 27" stroke="#f08a7a" stroke-width="2" fill="none"/><path d="M24 12c0-4 2-6 4-7" stroke="#6b4a2b" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M26 10c4-4 10-3 12 0-4 3-9 3-12 0z" fill="#12a37a"/><ellipse cx="18" cy="22" rx="3" ry="4" fill="#fff" opacity=".5"/></symbol>
+  <symbol id="i-daily" viewBox="0 0 48 48"><rect x="7" y="18" width="34" height="20" rx="4" fill="#8bc9f0"/><rect x="7" y="18" width="34" height="6" rx="3" fill="#5aa8de"/><path d="M18 18c0-6 4-9 6-9s6 3 6 9" fill="#fff" stroke="#d7e3ee" stroke-width="1.5"/><g fill="#fff"><circle cx="15" cy="31" r="2.5"/><circle cx="24" cy="31" r="2.5"/><circle cx="33" cy="31" r="2.5"/></g></symbol>
+  <symbol id="i-sweets" viewBox="0 0 48 48"><path d="M8 26l16-12 16 12v12H8z" fill="#fff3da"/><path d="M8 26h32v5H8z" fill="#f6a5b8"/><path d="M8 26l16-12 16 12" fill="none" stroke="#e9b949" stroke-width="2"/><rect x="8" y="31" width="32" height="7" fill="#f4d29b"/><circle cx="24" cy="12" r="4" fill="#e2554a"/><path d="M24 8c1-2 3-3 4-3" stroke="#12a37a" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-appliance" viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="18" rx="5" fill="#3d4a66"/><rect x="10" y="22" width="28" height="10" rx="3" fill="#1d2d50"/><path d="M13 27h22" stroke="#f4842a" stroke-width="2" stroke-dasharray="3 2"/><rect x="3" y="25" width="5" height="4" rx="1" fill="#8a93a8"/><rect x="40" y="25" width="5" height="4" rx="1" fill="#8a93a8"/><path d="M18 14c0-3 2-3 2-6M24 14c0-3 2-3 2-6M30 14c0-3 2-3 2-6" stroke="#c9d2e3" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-trip" viewBox="0 0 48 48"><path d="M6 36c6-6 12-4 18-10s12-6 18-2v14H6z" fill="#12a37a"/><path d="M10 38c0-8 6-10 14-10s14 2 14 10z" fill="#9fd1f5"/><path d="M17 24c0-3 2-3 2-6M24 22c0-3 2-3 2-6M31 24c0-3 2-3 2-6" stroke="#9aa3b8" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="38" cy="11" r="5" fill="#e9b949"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="20" rx="3" fill="#f4842a"/><rect x="6" y="14" width="36" height="8" rx="2" fill="#ff9f45"/><rect x="21" y="14" width="6" height="26" fill="#e9b949"/><path d="M24 14c-4-6-12-6-11-1 1 3 7 2 11 1zM24 14c4-6 12-6 11-1-1 3-7 2-11 1z" fill="#e9b949" stroke="#c99a2e" stroke-width="1.2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="30" rx="5" fill="#fff" stroke="#14213d" stroke-width="2.5"/><rect x="7" y="10" width="34" height="9" rx="4" fill="#e2554a"/><path d="M15 7v7M33 7v7" stroke="#14213d" stroke-width="3" stroke-linecap="round"/><text x="24" y="35" text-anchor="middle" font-size="14" font-weight="900" fill="#14213d" font-family="sans-serif">31</text></symbol>
+  <symbol id="i-law" viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="4" fill="#fff" stroke="#14213d" stroke-width="2.5"/><path d="M16 15h16M16 21h16M16 27h10" stroke="#8a93a8" stroke-width="2.5" stroke-linecap="round"/><circle cx="33" cy="34" r="8" fill="#e9b949"/><path d="M29.5 34l2.5 2.5 4.5-5" stroke="#14213d" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-stamp" viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" rx="4" fill="#fff" stroke="#14213d" stroke-width="2.5"/><circle cx="24" cy="25" r="9" fill="none" stroke="#e2554a" stroke-width="2.5"/><text x="24" y="29.5" text-anchor="middle" font-size="11" font-weight="900" fill="#e2554a" font-family="sans-serif">5</text></symbol>
+  <symbol id="i-info" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="#12a37a"/><circle cx="24" cy="16" r="2.6" fill="#fff"/><rect x="21.6" y="21" width="4.8" height="13" rx="2.4" fill="#fff"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 48 48"><path d="M24 6a13 13 0 0 0-8 23c2 2 3 4 3 6h10c0-2 1-4 3-6A13 13 0 0 0 24 6z" fill="#f6d27a" stroke="#c99a2e" stroke-width="2"/><rect x="18" y="36" width="12" height="6" rx="2" fill="#8a93a8"/><path d="M20 22l4 4 4-4" stroke="#c99a2e" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="15" ry="6" fill="#c99a2e"/><rect x="9" y="22" width="30" height="8" fill="#c99a2e"/><ellipse cx="24" cy="22" rx="15" ry="6" fill="#f6d27a"/><text x="24" y="25.5" text-anchor="middle" font-size="9" font-weight="900" fill="#8a6514" font-family="sans-serif">¥</text></symbol>
+  <symbol id="i-doc" viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="4" fill="#fff" stroke="#14213d" stroke-width="2.5"/><rect x="14" y="11" width="20" height="5" rx="1" fill="#f6d27a"/><path d="M14 22h20M14 28h20M14 34h12" stroke="#8a93a8" stroke-width="2.4" stroke-linecap="round"/><circle cx="36" cy="36" r="8" fill="#f4842a"/><path d="M33 36h6M36 33v6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="f-single" viewBox="0 0 48 48"><circle cx="24" cy="15" r="7" fill="#f4842a"/><path d="M11 40c0-9 6-14 13-14s13 5 13 14z" fill="#14213d"/></symbol>
+  <symbol id="f-couple" viewBox="0 0 48 48"><circle cx="16" cy="15" r="6" fill="#f4842a"/><circle cx="32" cy="15" r="6" fill="#e9b949"/><path d="M5 40c0-8 5-13 11-13s11 5 11 13z" fill="#14213d"/><path d="M21 40c0-8 5-13 11-13s11 5 11 13z" fill="#12a37a"/></symbol>
+  <symbol id="f-hs" viewBox="0 0 48 48"><circle cx="13" cy="14" r="5.5" fill="#f4842a"/><circle cx="27" cy="14" r="5.5" fill="#e9b949"/><path d="M3 40c0-8 4-12 10-12s10 4 10 12z" fill="#14213d"/><path d="M17 40c0-8 4-12 10-12s10 4 10 12z" fill="#12a37a"/><circle cx="39" cy="22" r="4.2" fill="#ff9f45"/><path d="M32 40c0-6 3-10 7-10s7 4 7 10z" fill="#3a8fd6"/></symbol>
+  <symbol id="f-univ" viewBox="0 0 48 48"><circle cx="13" cy="14" r="5.5" fill="#f4842a"/><circle cx="27" cy="14" r="5.5" fill="#e9b949"/><path d="M3 40c0-8 4-12 10-12s10 4 10 12z" fill="#14213d"/><path d="M17 40c0-8 4-12 10-12s10 4 10 12z" fill="#12a37a"/><circle cx="39" cy="21" r="4.4" fill="#ff9f45"/><path d="M33 15l6-3 6 3-6 3z" fill="#14213d"/><path d="M32 40c0-6 3-10 7-10s7 4 7 10z" fill="#8a4fd6"/></symbol>
+  <symbol id="f-two" viewBox="0 0 48 48"><circle cx="11" cy="13" r="5" fill="#f4842a"/><circle cx="23" cy="13" r="5" fill="#e9b949"/><path d="M2 38c0-7 4-11 9-11s9 4 9 11z" fill="#14213d"/><path d="M14 38c0-7 4-11 9-11s9 4 9 11z" fill="#12a37a"/><circle cx="33" cy="21" r="3.6" fill="#ff9f45"/><circle cx="42" cy="20" r="3.8" fill="#ffbf6a"/><path d="M28 40c0-5 2-8 5-8s5 3 5 8z" fill="#3a8fd6"/><path d="M37 40c0-6 2-9 5-9s5 3 5 9z" fill="#8a4fd6"/></symbol>
+  <symbol id="f-sp" viewBox="0 0 48 48"><circle cx="18" cy="14" r="6.5" fill="#e9b949"/><path d="M5 40c0-9 6-13 13-13s13 4 13 13z" fill="#12a37a"/><circle cx="36" cy="23" r="4.5" fill="#ff9f45"/><path d="M29 40c0-6 3-10 7-10s7 4 7 10z" fill="#3a8fd6"/></symbol>
+  <pattern id="seigaiha" width="24" height="12" patternUnits="userSpaceOnUse"><g fill="none" stroke="#f6d27a" stroke-width="1"><circle cx="12" cy="12" r="11"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><circle cx="0" cy="0" r="11"/><circle cx="0" cy="0" r="7"/><circle cx="24" cy="0" r="11"/><circle cx="24" cy="0" r="7"/></g></pattern>
+</defs></svg>
+
+<div class="wrap">
+
+<!-- ===================== HEADER ===================== -->
+<header class="hero">
+  <svg class="wave" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#seigaiha)"/></svg>
+  <div class="badges">
+    <span class="badge ch">#30日チャレンジ Day4</span>
+    <span class="badge dl"><span class="dot"></span><span id="deadlineBadge">12/31締切</span></span>
+  </div>
+  <h1><span class="s">令和8年改正対応！</span><span class="hl">ふるさと納税</span> 限度額＆返礼品シミュレーター</h1>
+  <p class="sub">12月駆け込み応援！年収と家族を選ぶだけで上限目安＆おすすめ返礼品がわかる</p>
+  <svg class="hero-illust" viewBox="0 0 360 150" role="img" aria-label="お米・和牛・フルーツ・海鮮とギフトボックスのイラスト">
+    <ellipse cx="180" cy="142" rx="170" ry="13" fill="#0b1427" opacity=".55"/>
+    <g class="fl1">
+      <rect x="140" y="62" width="80" height="62" rx="6" fill="#f4842a"/><rect x="134" y="50" width="92" height="18" rx="4" fill="#ff9f45"/>
+      <rect x="173" y="50" width="14" height="74" fill="#e9b949"/>
+      <path d="M180 50c-10-16-32-16-30-3 2 8 18 6 30 3zM180 50c10-16 32-16 30-3-2 8-18 6-30 3z" fill="#f6d27a" stroke="#c99a2e" stroke-width="2"/>
+      <rect x="146" y="86" width="68" height="22" rx="4" fill="#fff8ee"/>
+      <text x="180" y="101.5" text-anchor="middle" font-size="12" font-weight="900" fill="#14213d" font-family="sans-serif">ふるさと便</text>
+    </g>
+    <g class="fl2">
+      <path d="M56 70c-2-10 4-16 10-18h28c6 2 12 8 10 18l4 48c0 6-4 8-8 8H60c-4 0-8-2-8-8z" fill="#fff8ee" stroke="#e3d3b4" stroke-width="2"/>
+      <path d="M66 52c4-4 24-4 28 0" stroke="#c99a2e" stroke-width="3" fill="none"/>
+      <circle cx="80" cy="92" r="17" fill="#e2554a"/><text x="80" y="98" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="serif">米</text>
+      <text x="80" y="121" text-anchor="middle" font-size="9" font-weight="800" fill="#14213d" font-family="sans-serif">特A 10kg</text>
+    </g>
+    <g class="fl3">
+      <rect x="244" y="86" width="74" height="40" rx="8" fill="#fff" stroke="#e3d3b4" stroke-width="2"/>
+      <path d="M252 104c0-8 10-13 22-12s22 6 20 13-12 14-24 13-18-6-18-14z" fill="#e2554a"/>
+      <path d="M258 104c4-5 12-7 20-6M262 112c6 2 14 1 22-3" stroke="#f7c3b8" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <rect x="290" y="78" width="34" height="16" rx="8" fill="#14213d"/><text x="307" y="90" text-anchor="middle" font-size="9" font-weight="900" fill="#f6d27a" font-family="sans-serif">和牛</text>
+      <path class="steam" d="M262 80c0-4 3-4 3-8M274 78c0-4 3-4 3-8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>
+    </g>
+    <g class="fl2"><circle cx="122" cy="124" r="11" fill="#ffb0a0"/><path d="M122 113c0-4 2-6 4-7" stroke="#6b4a2b" stroke-width="2" fill="none"/><path d="M124 110c4-4 9-3 11 0-4 3-8 3-11 0z" fill="#12a37a"/></g>
+    <g class="fl1"><g fill="#7bc96f"><circle cx="236" cy="120" r="5"/><circle cx="244" cy="120" r="5"/><circle cx="240" cy="127" r="5"/><circle cx="232" cy="127" r="5"/><circle cx="248" cy="127" r="5"/><circle cx="236" cy="134" r="5"/><circle cx="244" cy="134" r="5"/><circle cx="240" cy="141" r="5"/></g><path d="M240 115v-6" stroke="#6b4a2b" stroke-width="2.4"/></g>
+    <g transform="translate(16 104)"><g class="fl3"><path d="M0 14c6-9 18-12 26-6l7-5-2 11 2 11-7-5C18 26 6 23 0 14z" fill="#3a8fd6"/><circle cx="7" cy="12" r="1.8" fill="#14213d"/></g></g>
+    <g transform="translate(326 112)"><g class="fl1"><circle r="9" fill="#f4842a"/><path d="M-3-9c0-3 2-5 5-5" stroke="#12a37a" stroke-width="2.5" fill="none"/></g></g>
+    <g fill="#f6d27a"><path d="M120 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M246 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M330 52l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path d="M34 48l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>
+  </svg>
+</header>
+
+<!-- ===================== INPUT ===================== -->
+<section class="card" aria-labelledby="h-in">
+  <h2 id="h-in"><span class="step">1</span>あなたの条件<span class="aside">わからない所は空欄でOK</span></h2>
+
+  <details class="docguide" id="docguide">
+    <summary><svg viewBox="0 0 48 48"><use href="#i-doc"/></svg><div><b>手元の書類から入力する</b><small>源泉徴収票・確定申告書の「どこを見るか」を図で案内</small></div><span class="chev">▼</span></summary>
+    <div class="inner">
+      <div class="seg" id="docSeg"><button type="button" class="on" data-v="gensen">源泉徴収票</button><button type="button" data-v="shinkoku">確定申告書</button><button type="button" data-v="meisai">給与明細</button><button type="button" data-v="none">書類なし</button></div>
+      <div id="docBody"></div>
+    </div>
+  </details>
+
+  <div class="field">
+    <div class="label"><span id="incomeLabel">あなたの給与年収（額面・2026年1〜12月の見込み）</span><span class="src">源泉①</span></div>
+    <div class="income-row">
+      <div class="income-box"><input id="incomeNum" class="num" type="number" inputmode="numeric" min="0" max="2000" step="1" value="500" aria-label="給与年収（万円）"><span>万円</span></div>
+      <div class="stepper"><button type="button" data-step="-10" aria-label="10万円減らす">−</button><button type="button" data-step="10" aria-label="10万円増やす">＋</button></div>
+    </div>
+    <input id="incomeRange" type="range" min="0" max="2000" step="1" value="500" aria-label="給与年収スライダー">
+    <div class="scale"><span>0</span><span>500万</span><span>1,000万</span><span>1,500万</span><span>2,000万</span></div>
+    <div class="hint">💡 手取りではなく「額面」。12月の給与・冬のボーナスも含めた1年分の総支給額です。個人事業主で給与がない人は <b>0</b> にして、下の「もっと正確に」で事業の所得を入れてください。</div>
+    <div class="jobs" id="jobs">
+      <div id="jobList"></div>
+      <button type="button" class="addjob" id="addJob">＋ 前の勤務先・2か所目の源泉徴収票を追加</button>
+      <div class="hint">転職・退職した人、掛け持ちで2か所から給与をもらっている人はこちら。<b>退職金（「退職所得の源泉徴収票」）や失業手当は入れません</b>（ふるさと納税の上限とは別計算・非課税のため）。</div>
+      <div id="jobSum"></div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="label"><span>家族構成・扶養</span><span class="src">源泉②③④</span></div>
+    <div class="chips" id="familyChips">
+      <button type="button" class="chip on" data-v="single"><svg><use href="#f-single"/></svg><span>独身 / 共働き<small>配偶者控除なし</small></span></button>
+      <button type="button" class="chip" data-v="couple"><svg><use href="#f-couple"/></svg><span>夫婦<small>配偶者控除あり</small></span></button>
+      <button type="button" class="chip" data-v="hs"><svg><use href="#f-hs"/></svg><span>夫婦＋子1人<small>高校生 16〜18歳</small></span></button>
+      <button type="button" class="chip" data-v="univ"><svg><use href="#f-univ"/></svg><span>夫婦＋子1人<small>大学生 19〜22歳</small></span></button>
+      <button type="button" class="chip" data-v="two"><svg><use href="#f-two"/></svg><span>夫婦＋子2人<small>高校生＋大学生</small></span></button>
+      <button type="button" class="chip" data-v="sp"><svg><use href="#f-sp"/></svg><span>ひとり親<small>子ども1人</small></span></button>
+    </div>
+
+    <details class="famb" id="famb">
+      <summary><span class="fs-ttl">👨‍👩‍👧 いまの設定：<b id="famSummary">独身</b></span><span class="fs-btn">人数・年齢を調整 ▼</span></summary>
+      <div class="famb-in">
+        <p class="famb-lead">子どもの年齢は<b>2026年12月31日時点</b>で数えます。生まれ年がわかれば下の早見表でOK。</p>
+        <div class="frow"><div class="fl"><b>配偶者がいる</b><small>パート収入があっても自動で判定します</small></div><label class="switch"><input type="checkbox" id="fSpouse"><span></span></label></div>
+        <div class="frow" data-k="u16"><div class="fl"><b>15歳以下の子</b><small>2011年1月2日以降に生まれた子</small><span class="pill">上限にはほぼ影響なし</span></div><div class="ctr"><button type="button" data-d="-1" aria-label="減らす">−</button><span class="c num">0</span><button type="button" data-d="1" aria-label="増やす">＋</button></div></div>
+        <div class="frow" data-k="hs"><div class="fl"><b>16〜18歳の子</b><small>2008/1/2〜2011/1/1生まれ（高校生年代）</small></div><div class="ctr"><button type="button" data-d="-1" aria-label="減らす">−</button><span class="c num">0</span><button type="button" data-d="1" aria-label="増やす">＋</button></div></div>
+        <div class="frow" data-k="univ"><div class="fl"><b>19〜22歳の子</b><small>2004/1/2〜2008/1/1生まれ（大学生年代）</small></div><div class="ctr"><button type="button" data-d="-1" aria-label="減らす">−</button><span class="c num">0</span><button type="button" data-d="1" aria-label="増やす">＋</button></div></div>
+        <div class="frow" data-k="adult"><div class="fl"><b>23〜69歳の扶養家族</b><small>収入が少ない（給与なら年収136万円以下）子・親など</small></div><div class="ctr"><button type="button" data-d="-1" aria-label="減らす">−</button><span class="c num">0</span><button type="button" data-d="1" aria-label="増やす">＋</button></div></div>
+        <div class="frow" data-k="oldLive"><div class="fl"><b>70歳以上の親（同居）</b><small>1957年1月1日以前生まれ</small></div><div class="ctr"><button type="button" data-d="-1" aria-label="減らす">−</button><span class="c num">0</span><button type="button" data-d="1" aria-label="増やす">＋</button></div></div>
+        <div class="frow" data-k="old"><div class="fl"><b>70歳以上の扶養家族（別居）</b><small>仕送りしている親など</small></div><div class="ctr"><button type="button" data-d="-1" aria-label="減らす">−</button><span class="c num">0</span><button type="button" data-d="1" aria-label="増やす">＋</button></div></div>
+        <div class="frow" id="spRow"><div class="fl"><b>ひとり親に当てはまる</b><small>婚姻していない・死別・離別で、子を扶養している</small></div><label class="switch"><input type="checkbox" id="fSp"><span></span></label></div>
+
+        <div class="u16box">
+          <b>💡 「15歳以下の子」はどうすればいい？</b>
+          15歳以下の子には<b>扶養控除がない</b>ため、ほとんどの人は人数を入れても入れなくても上限額は変わりません。ただし次の人は結果が変わるので、入れておくと正確です。
+          <ul><li>給与年収が<b>850万円を超える</b>人（所得金額調整控除で所得が減り、上限が数千円下がる）</li><li>年収が低めの人（住民税がかからない基準が家族の人数で変わる）</li><li>ひとり親の人（子どもがいることが条件）</li></ul>
+          <span id="u16effect" class="u16effect"></span>
+        </div>
+
+        <div class="byear">
+          <label for="byearSel"><b>🎂 生まれ年で確認</b></label>
+          <select id="byearSel" aria-label="生まれ年"></select>
+          <div id="byearRes" class="byear-res">生まれ年を選ぶと、どこに入れるかを表示します</div>
+        </div>
+      </div>
+    </details>
+
+    <div class="sub-field" id="spouseField">
+      <div class="label">配偶者のパート年収 <span><b class="num" id="spouseLbl">0</b>万円</span></div>
+      <input id="spouseRange" class="navy" type="range" min="0" max="250" step="1" value="0" aria-label="配偶者の給与年収（万円）">
+      <div class="scale"><span>0</span><span>136万</span><span>250万</span></div>
+      <div class="hint" id="spouseHint"></div>
+    </div>
+    <div class="sub-field" id="childField">
+      <div class="label">19〜22歳の子のバイト年収 <span><b class="num" id="childLbl">0</b>万円</span></div>
+      <input id="childRange" class="navy" type="range" min="0" max="220" step="1" value="0" aria-label="19〜22歳の子のアルバイト年収（万円）">
+      <div class="scale"><span>0</span><span>136万</span><span>197万</span><span>220万</span></div>
+      <div class="hint" id="childHint"></div>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="label">住宅ローン控除・医療費控除を使う？</div>
+    <div class="chips" id="otherChips">
+      <button type="button" class="chip sm on" data-v="no">いいえ</button>
+      <button type="button" class="chip sm" data-v="yes">はい（どちらか／両方）</button>
+    </div>
+    <div class="sub-field" id="otherNote" style="background:#fff7ea;border-color:#f0cf8e">
+      <div style="font-size:12.5px;color:#8a520c;font-weight:700">⚠️ 数千円〜1万円程度上限が下がる可能性があります。下の「もっと正確に」に金額を入れると、影響を自動計算します。</div>
+    </div>
+  </div>
+
+  <details class="adv" id="adv">
+    <summary><span class="tag">任意</span>もっと正確に（生命保険・地震保険・共済・iDeCo・医療費・ローン・事業所得）<span class="chev">▼</span></summary>
+    <div class="inner">
+      <div class="adv-row" style="border-top:0">
+        <div class="label"><span>給与以外の所得（事業・副業・不動産など）</span><span class="src">申告書「所得金額等」</span></div>
+        <div class="yen-input"><input id="otherInput" class="num" type="number" inputmode="numeric" placeholder="0" aria-label="給与以外の所得（円）"><span>円</span></div>
+        <div class="hint">売上ではなく、経費・青色申告特別控除を引いた後の「所得」。20万円を超えると確定申告が必要になるので、自動で「確定申告」として計算します。</div>
+      </div>
+      <div class="adv-row">
+        <div class="label">40歳以上（介護保険料あり）<label class="switch"><input type="checkbox" id="age40"><span></span></label></div>
+      </div>
+      <div class="adv-row">
+        <div class="label"><span>社会保険料（年額）</span><span class="src">源泉⑤／申告書「社会保険料控除」</span></div>
+        <div class="yen-input"><input id="shaInput" class="num" type="number" inputmode="numeric" placeholder="自動" aria-label="社会保険料（円）"><span>円</span></div>
+        <div class="hint" id="shaHint"></div>
+      </div>
+      <div class="adv-row">
+        <div class="label"><span>小規模企業共済等掛金（iDeCo・企業型DC・小規模企業共済）</span><span class="src">申告書「小規模企業共済等掛金控除」</span></div>
+        <div class="yen-input"><input id="kyosaiInput" class="num" type="number" inputmode="numeric" placeholder="0" aria-label="小規模企業共済等掛金控除（年額・円）"><span>円（年額）</span></div>
+        <div class="chips c3" id="kyosaiChips" style="margin-top:8px">
+          <button type="button" class="chip sm" data-add="144000">iDeCo<br><small>月1.2万</small></button>
+          <button type="button" class="chip sm" data-add="276000">iDeCo<br><small>月2.3万</small></button>
+          <button type="button" class="chip sm" data-add="840000">小規模共済<br><small>月7万</small></button>
+        </div>
+        <div class="hint">ボタンは<b>足し算</b>です（iDeCo＋小規模共済なら両方タップ）。確定申告書の「合計（控除額）」がわかれば、その金額をそのまま入れるのがいちばん正確です。<br>例：小規模企業共済 840,000円＋iDeCo 276,000円 → <b>1,116,000</b>円<br><span id="kyosaiWarn"></span></div>
+      </div>
+      <div class="adv-row" id="lifeRow">
+        <div class="label"><span>生命保険料控除</span><span class="src">源泉⑥／保険の控除証明書</span></div>
+        <div class="seg" id="lifeSeg"><button type="button" data-v="none">なし・不明</button><button type="button" data-v="pick">控除額を選ぶ</button><button type="button" data-v="calc">証明書から計算</button></div>
+        <div class="lmode" id="lifePick">
+          <div class="chips c3" id="lifeChips">
+            <button type="button" class="chip sm" data-v="20000">〜2万</button><button type="button" class="chip sm" data-v="40000">4万</button><button type="button" class="chip sm" data-v="60000">6万</button>
+            <button type="button" class="chip sm" data-v="80000">8万</button><button type="button" class="chip sm" data-v="100000">10万</button><button type="button" class="chip sm" data-v="120000">12万<small>満額</small></button>
+          </div>
+          <div class="yen-input" style="margin-top:8px"><span style="font-size:12px;color:var(--muted);font-weight:700">または直接：</span><input id="lifeDirect" class="num" type="text" inputmode="numeric" placeholder="例：100000" aria-label="生命保険料控除額（所得税・円）"><span>円</span></div>
+          <div class="hint">源泉徴収票の「生命保険料の控除額」、確定申告書の「生命保険料控除」欄の金額です（所得税は12万円が上限）。住民税の控除額は自動で換算します。</div>
+        </div>
+        <div class="lmode" id="lifeCalc">
+          <p class="lc-lead">保険会社から届く<b>「生命保険料控除証明書」</b>の年間保険料（証明額、または12月までの見込額）を、<b>種類</b>と<b>新・旧</b>ごとに入れてください。控除額は自動で計算します。</p>
+          <div class="lc-tip">💡 保険が複数あるときは <b>100518+120000</b> のように「＋」でつなげてもOK</div>
+          <div id="youngBadge"></div>
+          <div class="lc-grp"><div class="lc-h"><span class="lc-ic">①</span>一般（死亡保障・終身・学資など）<b class="lc-s num" id="s-g"></b></div>
+            <label class="lc-in"><span>新制度</span><input data-k="gN" class="num" type="text" placeholder="0"><em id="r-gN"></em></label>
+            <label class="lc-in"><span>旧制度</span><input data-k="gO" class="num" type="text" placeholder="0"><em id="r-gO"></em></label></div>
+          <div class="lc-grp"><div class="lc-h"><span class="lc-ic">②</span>介護医療（医療保険・がん保険など）<b class="lc-s num" id="s-m"></b></div>
+            <label class="lc-in"><span>新制度</span><input data-k="mN" class="num" type="text" placeholder="0"><em id="r-mN"></em></label></div>
+          <div class="lc-grp"><div class="lc-h"><span class="lc-ic">③</span>個人年金（税制適格特約付き）<b class="lc-s num" id="s-p"></b></div>
+            <label class="lc-in"><span>新制度</span><input data-k="pN" class="num" type="text" placeholder="0"><em id="r-pN"></em></label>
+            <label class="lc-in"><span>旧制度</span><input data-k="pO" class="num" type="text" placeholder="0"><em id="r-pO"></em></label></div>
+          <div class="lc-total" id="lifeTotal"></div>
+          <details class="faq"><summary>「新」と「旧」の見分け方は？</summary><p>証明書の「新・旧」欄（または「新制度／旧制度」の表示）を見ます。2011年12月31日以前に契約したものは「旧」、2012年1月1日以降の契約（更新・転換・特約の追加を含む）は「新」。介護医療保険は「新」しかありません。</p></details>
+          <details class="faq"><summary>証明書の金額が「9月末までの額」になっている</summary><p>10月以降も払う場合は、証明書にある「12月末までの申告予定額（年間見込額）」を使ってください。どちらも書いてあれば見込額の方です。</p></details>
+        </div>
+      </div>
+      <div class="adv-row">
+        <div class="label"><span>地震保険料（年間の支払額）</span><span class="src">地震保険料控除証明書</span></div>
+        <div class="yen-input"><input id="eqInput" class="num" type="text" inputmode="numeric" placeholder="0" aria-label="地震保険料（円）"><span>円</span></div>
+        <div class="yen-input" style="margin-top:6px"><span style="font-size:11.5px;color:var(--muted);font-weight:700">旧長期損害保険料（2006年以前の契約）</span><input id="eqOldInput" class="num" type="text" inputmode="numeric" placeholder="0" style="width:100px" aria-label="旧長期損害保険料（円）"><span>円</span></div>
+        <div class="hint" id="eqHint">火災保険の「地震保険料」部分だけが対象です（火災保険料そのものは対象外）。所得税は全額（上限5万円）、住民税は半額（上限2.5万円）が控除になります。</div>
+      </div>
+      <div class="adv-row">
+        <div class="label"><span>医療費（年間で実際に払った額）</span><span class="src">保険の補填分は引く</span></div>
+        <div class="yen-input"><input id="medInput" class="num" type="number" inputmode="numeric" placeholder="0" aria-label="年間医療費（円）"><span>円</span></div>
+        <div class="hint" id="medHint">「医療費控除額」ではなく<b>支払った医療費の合計</b>を入れてください。10万円（所得200万円未満は所得の5%）を超えた分を自動で控除にします。</div>
+      </div>
+      <div class="adv-row">
+        <div class="label"><span>住宅ローン控除</span><span class="src">源泉⑦／申告書「特別控除可能額」</span></div>
+        <div class="chips c3" id="loanChips">
+          <button type="button" class="chip sm on" data-v="none">なし</button>
+          <button type="button" class="chip sm" data-v="y2">2年目以降<br><small>年末調整</small></button>
+          <button type="button" class="chip sm" data-v="y1">1年目<br><small>確定申告</small></button>
+        </div>
+        <div class="sub-field" id="loanField" style="margin-top:8px">
+          <div class="label">年間の控除額（特別控除可能額）</div>
+          <div class="yen-input"><input id="loanInput" class="num" type="number" inputmode="numeric" placeholder="例：39300" aria-label="住宅ローン控除額（円）"><span>円</span></div>
+          <div class="hint" id="loanHint">書類の<b>「特別控除可能額」</b>（源泉徴収票なら<b>「住宅借入金等特別控除可能額」</b>）をそのまま入れます。「住宅借入金等特別控除の額」は所得税から引ききれた分だけなので、使わないでください。わからなければ<b>年末残高×0.7%</b>が目安です。</div>
+        </div>
+      </div>
+      <div class="adv-row">
+        <div class="label">副業・共済などで、どのみち確定申告する<label class="switch"><input type="checkbox" id="forceShinkoku"><span></span></label></div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ===================== RESULT ===================== -->
+<section class="result" id="result" aria-live="polite">
+  <div class="glow"></div>
+  <div class="route"><span class="ribbon">令和8年分（2026年中の寄付）</span><span class="ribbon alt" id="routeBadge">ワンストップ特例</span></div>
+  <p class="cap">あなたの寄付上限額（目安）</p>
+  <div class="odo-wrap num"><span class="yen">¥</span><div class="odo" id="odo" aria-hidden="true"></div><span class="en">円</span></div>
+  <span class="sr" id="limitSr"></span>
+  <div class="safe" id="safeLine"></div>
+
+  <div class="kpis">
+    <div class="kpi" id="kpiCost"><div class="t">実質負担</div><div class="v num">¥<span id="costVal">2,000</span></div></div>
+    <div class="kpi em"><div class="t">税金控除の目安額<br>（自己負担2,000円を除く）</div><div class="v num">¥<span id="deductVal">0</span></div></div>
+    <div class="kpi go full"><svg><use href="#i-gift"/></svg><div><div class="t">上限まで寄付した場合の返礼品の目安（返礼割合3割以内）</div><div class="v num">約¥<span id="giftVal">0</span><small> 相当</small></div></div></div>
+  </div>
+
+  <div class="split">
+    <div class="bar"><i id="barIT" style="background:#f6d27a"></i><i id="barRB" style="background:#ff9f45"></i><i id="barRS" style="background:#20c997"></i></div>
+    <div class="lg">
+      <span style="--c:#f6d27a" id="lgITw">所得税 ¥<b id="lgIT" class="num">0</b></span>
+      <span style="--c:#ff9f45">住民税・基本分 ¥<b id="lgRB" class="num">0</b></span>
+      <span style="--c:#20c997">住民税・特例分 ¥<b id="lgRS" class="num">0</b></span>
+    </div>
+  </div>
+  <div class="alert-box red" id="warnLow"></div>
+  <div class="alert-box gold" id="warnRoute"></div>
+  <div class="res-actions">
+    <button type="button" id="copyBtn">📋 結果をコピー</button>
+    <button type="button" id="postBtn" class="xbtn" aria-label="結果をXにポスト">𝕏 結果をポスト</button>
+    <button type="button" class="pri" onclick="document.getElementById('sec-combo').scrollIntoView()">🎁 返礼品を見る</button>
+  </div>
+</section>
+
+<!-- ===================== CHARTS ===================== -->
+<section class="card chart" aria-labelledby="h-ch">
+  <h2 id="h-ch"><span class="step">📈</span>グラフで見る</h2>
+  <div class="seg" id="chartSeg"><button type="button" class="on" data-v="cost">寄付額と自己負担</button><button type="button" data-v="income">年収別の上限</button></div>
+  <div id="chartBox"></div>
+  <p class="cap2" id="chartCap"></p>
+</section>
+
+<!-- ===================== PROGRESS ===================== -->
+<section class="card" aria-labelledby="h-pr">
+  <h2 id="h-pr"><span class="step">2</span>今年すでに寄付した額</h2>
+  <div class="gauge-head">
+    <div><div style="font-size:11px;color:var(--muted);font-weight:800">寄付済み合計</div><div class="num" style="font-size:26px;font-weight:900;color:var(--emerald);line-height:1.2">¥<span id="donatedVal">0</span></div></div>
+    <div class="num" style="font-size:12px;color:var(--muted);text-align:right">上限 ¥<span id="gLimit">0</span><br><span id="gSafe"></span></div>
+  </div>
+  <div class="gauge" id="gauge"><div class="fill" id="gFill"></div><div class="safe-mk" id="gSafeMk"></div><div class="pct num" id="gPct">0%</div></div>
+  <div class="label" style="margin-top:10px">ざっくり入力 <span class="num" style="color:var(--emerald)">¥<b id="manualLbl">0</b></span></div>
+  <input id="donatedRange" class="green" type="range" min="0" max="100000" step="1000" value="0" aria-label="すでに寄付した額（ざっくり）">
+  <div class="quick">
+    <button type="button" data-add="5000">＋5千</button><button type="button" data-add="10000">＋1万</button>
+    <button type="button" data-add="30000">＋3万</button><button type="button" data-add="reset">0に戻す</button>
+  </div>
+
+  <div class="remain" id="remainBox">
+    <svg viewBox="0 0 48 48" width="52" height="52"><use href="#i-gift"/></svg>
+    <div><div class="t" id="remainT">今年の残り枠</div><div class="v num" id="remainV"></div></div>
+  </div>
+
+  <div class="log">
+    <div class="label">寄付の記録（任意・この端末に保存）<small>自治体数を自動カウント</small></div>
+    <form class="log-form" id="logForm" autocomplete="off">
+      <input id="logName" placeholder="自治体名（例：○○町）" aria-label="自治体名" maxlength="20">
+      <input id="logAmt" class="num" type="number" inputmode="numeric" placeholder="金額" aria-label="寄付金額（円）">
+      <button type="submit">追加</button>
+    </form>
+    <ul id="logList"></ul>
+    <div class="sum" id="logSum" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ===================== COMBO ===================== -->
+<section class="card" id="sec-combo" aria-labelledby="h-cb">
+  <h2 id="h-cb"><span class="step">3</span>おすすめ返礼品コンボ</h2>
+  <div class="seg" id="basisSeg"><button type="button" class="on" data-v="remain">残り枠で提案</button><button type="button" data-v="limit">上限額で提案</button></div>
+  <div class="seg" id="styleSeg">
+    <button type="button" class="on" data-v="balance">バランス</button><button type="button" data-v="gourmet">ごちそう</button>
+    <button type="button" data-v="kakei">家計の味方</button><button type="button" data-v="newyear">年内着</button>
+  </div>
+  <div class="label" style="margin-bottom:6px">好きなジャンルをタップ（♥で優先）</div>
+  <div class="genres" id="genreBox"></div>
+  <div id="comboArea"></div>
+  <p class="mini">※ 寄付額は一般的な相場感の目安です。実際の寄付額・内容量・発送時期は自治体や返礼品ごとに異なります。予算内でジャンルがばらけるよう、組み合わせを自動で探索しています。</p>
+</section>
+
+<!-- ===================== TIMELINE ===================== -->
+<section class="card" aria-labelledby="h-tl">
+  <h2 id="h-tl"><span class="step">4</span>これからのスケジュール</h2>
+  <ul class="tl" id="timeline">
+    <li class="now" style="--c:#e2554a"><div class="dt">2026年12月31日（木）</div><div class="tt">寄付の決済締切</div><div class="ds">クレカ決済の完了日が寄付日。振込・郵便振替は入金日なので要注意。年末は決済が混雑します。</div></li>
+    <li style="--c:#f4842a"><div class="dt">2027年1月10日（日）必着</div><div class="tt">ワンストップ特例の申請締切</div><div class="ds">寄付した自治体ごとに申請（オンライン申請対応の自治体も多数）。引越し・氏名変更をしたら変更届も。</div></li>
+    <li style="--c:#12a37a"><div class="dt">2027年2月16日（火）〜3月15日（月）</div><div class="tt">確定申告（必要な人のみ）</div><div class="ds">医療費控除・住宅ローン控除1年目・6自治体以上などの場合。ふるさと納税も全件まとめて申告します。</div></li>
+    <li style="--c:#3d5590"><div class="dt">2027年5〜6月</div><div class="tt">住民税決定通知書で答え合わせ</div><div class="ds">「寄附金税額控除額」の欄で、控除が正しく反映されたかを確認しましょう。</div></li>
+  </ul>
+</section>
+
+<!-- ===================== ADVICE ===================== -->
+<section class="card" aria-labelledby="h-ad">
+  <h2 id="h-ad"><span class="step">5</span>プロのアドバイス＆注意点</h2>
+  <div class="tips">
+    <div class="tip">
+      <svg><use href="#i-law"/></svg>
+      <div><h3>令和8年改正のポイント</h3>
+        <p>基礎控除の引上げや特定親族特別控除（19〜22歳）の拡充により、所得税・住民税の控除額が変動します。本ツールは令和8年税制改正を反映した目安額です。</p>
+        <p style="margin-top:6px;font-size:11.5px;color:var(--muted)">反映済み：所得税の基礎控除（合計所得489万円以下104万円／655万円以下67万円／2,350万円以下62万円）、給与所得控除の最低保障額74万円、扶養・配偶者の所得要件62万円、特定親族特別控除（合計所得62万円超123万円以下）。</p></div>
+    </div>
+    <div class="tip alert">
+      <svg><use href="#i-cal"/></svg>
+      <div><h3>12月31日までに決済完了！</h3>
+        <p>12月31日までに決済（クレジットカード等）を完了させる必要があります！</p>
+        <p style="margin-top:4px;font-weight:900;color:#c2392d" id="deadlineTip"></p></div>
+    </div>
+    <div class="tip" id="insightTip" style="background:#fffaf0;border-color:#f3dcae">
+      <svg><use href="#i-bulb"/></svg>
+      <div><h3>あなたへのワンポイント</h3><p id="insightText"></p></div>
+    </div>
+    <div class="tip good">
+      <svg><use href="#i-stamp"/></svg>
+      <div style="flex:1"><h3>ワンストップ特例制度チェック（5自治体以内）</h3>
+        <p>当てはまる項目をタップ。寄付記録を入れると自治体数は自動で入ります。</p>
+        <div class="cnt">寄付先：<button type="button" id="cntMinus" aria-label="減らす">−</button><span class="c num" id="cntVal">1</span><button type="button" id="cntPlus" aria-label="増やす">＋</button>自治体</div>
+        <ul class="checklist" id="osList">
+          <li data-k="emp"><span class="box"></span><span>給与所得者などで、もともと確定申告をしなくてよい</span></li>
+          <li data-k="nomed"><span class="box"></span><span>医療費控除・住宅ローン控除（1年目）などで確定申告をしない</span></li>
+          <li data-k="form"><span class="box"></span><span>寄付先ごとに申請書（またはオンライン申請）を2027年1月10日必着で出せる</span></li>
+        </ul>
+        <div class="os-res" id="osRes">チェックしてみてください</div></div>
+    </div>
+    <div class="tip">
+      <svg><use href="#i-coin"/></svg>
+      <div><h3>知っておきたいルール</h3>
+        <p>・2025年10月から、ポータルサイト独自のポイント付与は禁止。クレジットカードの通常ポイントは対象外です。<br>・返礼品は寄付額の3割以内・地場産品が原則。<br>・令和9年寄付分から、住民税の特例控除に193万円の上限が新設されます（一般的な会社員にはほぼ影響なし）。</p></div>
+    </div>
+  </div>
+
+  <div style="margin-top:14px">
+    <details class="faq"><summary>上限を少し超えたらどうなる？</summary><p>超えた分は控除されず「ただの寄付」になります。上のグラフのとおり、上限を超えると自己負担が寄付額の6〜9割ペースで増えます。年収が見込みより下がる可能性があるなら、安全ラインまでにしておくのが無難です。</p></details>
+    <details class="faq"><summary>共働きの場合はどれを選べばいい？</summary><p>それぞれが自分の年収で「独身／共働き」を選んで計算します。上限額は夫婦それぞれにあり、寄付者と控除を受ける人は同じ名義（クレジットカードも本人名義）にする必要があります。</p></details>
+    <details class="faq"><summary>ワンストップ特例を申請した後に確定申告することになったら？</summary><p>確定申告をするとワンストップ特例は無効になります。申告書に、すべての寄付（ワンストップで申請した分も含む）を記載してください。</p></details>
+    <details class="faq"><summary>返礼品に税金はかかる？</summary><p>返礼品は「一時所得」です。一時所得には年50万円の特別控除があるため、ほかに一時所得（懸賞金・保険の満期金など）がなければ、多くの人は課税されません。</p></details>
+    <details class="faq"><summary>12月時点で年収が確定していないけど大丈夫？</summary><p>12月の給与明細の「累計支給額」に、残りの給与・賞与を足して見込み額を出しましょう。残業代などのブレに備えて、安全ラインまでの寄付が安心です。</p></details>
+  </div>
+</section>
+
+<!-- ===================== DETAIL ===================== -->
+<section class="card dtl-card">
+ <details class="dtl" id="dtlBox">
+  <summary id="h-dt"><span class="dtl-t">🔍 詳しい計算の内訳・住民税通知書での答え合わせを見る</span><span class="dtl-chev">▼</span></summary>
+  <div class="dtl-in">
+  <table class="dt" id="detailTable"></table>
+  <div class="adv-row" style="margin-top:8px">
+    <div class="label">クロスチェック：今年の住民税決定通知書の「所得割額」</div>
+    <div class="yen-input"><input id="shotokuwariInput" class="num" type="number" inputmode="numeric" placeholder="例：240000" aria-label="所得割額（円）"><span>円</span></div>
+    <div class="hint" id="crossHint">去年の所得をもとにした値ですが、年収が大きく変わっていなければ、精度の高い答え合わせになります。</div>
+  </div>
+  </div>
+ </details>
+</section>
+
+<footer>
+  <b>計算の前提</b>：給与収入のみ（2026年分）。所得税は令和8年分、住民税は令和9年度分（2026年の所得に課税）のルールで計算。社会保険料は未入力なら年収から概算（厚生年金9.15%〔上限あり〕・健康保険約5%・40歳以上は介護保険0.8%・雇用保険0.5%）。配偶者は未入力なら収入なし、高校生の子は扶養内、ひとり親の子は16歳未満と仮定。住民税は標準税率10%。寄付をした場合としない場合の税額を実際に計算し、その差から実質負担を出しています。<br>
+  本ツールの結果はあくまで目安です。正確な上限額は源泉徴収票で再計算するか、お住まいの自治体・税務署・税理士にご確認ください。
+</footer>
+</div>
+
+<div class="sticky" id="sticky"><div class="in">
+  <div class="b"><div class="t">寄付上限（目安）</div><div class="v num">¥<span id="stLimit">0</span></div></div>
+  <div class="b"><div class="t">残り枠</div><div class="v g num" id="stRemain">¥0</div></div>
+  <a href="#sec-combo">返礼品 ▶</a>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("ja-JP");
+const man = n => (n/10000).toLocaleString("ja-JP",{maximumFractionDigits:1});
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+/* ================= STATE ================= */
+const PRESETS = {
+  single:{spouse:false, sp:false, kids:{u16:0,hs:0,univ:0,adult:0,old:0,oldLive:0}},
+  couple:{spouse:true,  sp:false, kids:{u16:0,hs:0,univ:0,adult:0,old:0,oldLive:0}},
+  hs:    {spouse:true,  sp:false, kids:{u16:0,hs:1,univ:0,adult:0,old:0,oldLive:0}},
+  univ:  {spouse:true,  sp:false, kids:{u16:0,hs:0,univ:1,adult:0,old:0,oldLive:0}},
+  two:   {spouse:true,  sp:false, kids:{u16:0,hs:1,univ:1,adult:0,old:0,oldLive:0}},
+  sp:    {spouse:false, sp:true,  kids:{u16:1,hs:0,univ:0,adult:0,old:0,oldLive:0}}
+};
+const DEF = {income:5000000, preset:"single", spouse:false, sp:false, kids:{u16:0,hs:0,univ:0,adult:0,old:0,oldLive:0},
+  other:"no", spouseW:0, childW:0, age40:false, sha:null, kyosai:0, lifeMode:"none", lifePick:0, lifeDirect:0, prem:{gN:0,gO:0,mN:0,pN:0,pO:0,eq:0,eqOld:0}, jobs:[], otherIncome:0,
+  medical:0, loan:"none", loanAmt:0, forceShinkoku:false, manual:0, log:[], osCount:1, os:{}, basis:"remain",
+  style:"balance", fav:[], chart:"cost", shotokuwari:null, doc:"gensen"};
+let S = JSON.parse(JSON.stringify(DEF));
+try { const sv = JSON.parse(localStorage.getItem("furusato2026v3")||"null"); if (sv) { S = Object.assign(S, sv); S.kids = Object.assign({}, DEF.kids, sv.kids||{}); S.prem = Object.assign({}, DEF.prem, sv.prem||{}); S.jobs = Array.isArray(sv.jobs)?sv.jobs:[]; } } catch(e){}
+function save(){ try { localStorage.setItem("furusato2026v3", JSON.stringify(S)); } catch(e){} }
+
+/* ================= TAX ENGINE ================= */
+function kyuyoStd(W){
+  if (W <= 1625000) return 550000;
+  if (W <= 1800000) return W*0.4 - 100000;
+  if (W <= 3600000) return W*0.3 + 80000;
+  if (W <= 6600000) return W*0.2 + 440000;
+  if (W <= 8500000) return W*0.1 + 1100000;
+  return 1950000;
+}
+const kyuyoKojo = W => Math.max(kyuyoStd(W), 740000);        // R8所得税・R9年度住民税：最低保障74万円
+const kyuyoShotoku = W => Math.max(0, W - kyuyoKojo(W));
+function shaEstimate(W, age40){
+  return Math.min(W, 9000000)*0.0915 + Math.min(W, 16000000)*(0.050 + (age40?0.0081:0)) + W*0.005;
+}
+function basicIT(s){ return s<=4890000?1040000: s<=6550000?670000: s<=23500000?620000: s<=24000000?480000: s<=24500000?320000: s<=25000000?160000:0; }
+function basicRT(s){ return s<=24000000?430000: s<=24500000?290000: s<=25000000?150000:0; }
+function itProg(T){
+  if (T<=0) return 0;
+  const B=[[1950000,.05,0],[3300000,.10,97500],[6950000,.20,427500],[9000000,.23,636000],[18000000,.33,1536000],[40000000,.40,2796000],[Infinity,.45,4796000]];
+  for (const [u,r,d] of B) if (T<=u) return T*r - d;
+}
+function itRate(T){ return T<=0?0: T<=1950000?.05: T<=3300000?.10: T<=6950000?.20: T<=9000000?.23: T<=18000000?.33: T<=40000000?.40:.45; }
+const SP_TBL = [[620000,380000,330000],[950000,380000,330000],[1000000,360000,330000],[1050000,310000,310000],[1100000,260000,260000],
+  [1150000,210000,210000],[1200000,160000,160000],[1250000,110000,110000],[1300000,60000,60000],[1330000,30000,30000]];
+function spouseDed(sIncome, spW){
+  if (sIncome > 10000000) return {it:0, rt:0, sa:0, kind:"対象外（本人の合計所得1,000万円超）", dependent:false};
+  const spS = kyuyoShotoku(spW);
+  const row = SP_TBL.find(r => spS <= r[0]);
+  if (!row) return {it:0, rt:0, sa:0, kind:"対象外（配偶者の所得133万円超）", dependent:false};
+  const f = sIncome<=9000000 ? 1 : sIncome<=9500000 ? 2/3 : 1/3;
+  const r10 = v => Math.ceil(v*f/10000)*10000;
+  const it = f===1?row[1]:r10(row[1]), rt = f===1?row[2]:r10(row[2]);
+  const isKojo = spS <= 620000;
+  const sa = isKojo ? (f===1?50000:f===2/3?40000:20000) : Math.max(0, it - rt);
+  return {it, rt, sa, kind: isKojo ? "配偶者控除" : "配偶者特別控除", dependent: isKojo};
+}
+const TK_TBL = [[850000,630000,450000],[900000,610000,450000],[950000,510000,450000],[1000000,410000,410000],[1050000,310000,310000],
+  [1100000,210000,210000],[1150000,110000,110000],[1200000,60000,60000],[1230000,30000,30000]];
+function univDed(cW){
+  const cS = kyuyoShotoku(cW);
+  if (cS <= 620000) return {it:630000, rt:450000, sa:180000, kind:"特定扶養控除", dependent:true};
+  const row = TK_TBL.find(r => cS <= r[0]);
+  if (!row) return {it:0, rt:0, sa:0, kind:"控除なし（子の所得123万円超）", dependent:false};
+  return {it:row[1], rt:row[2], sa:Math.max(0,row[1]-row[2]), kind:"特定親族特別控除", dependent:false};
+}
+// 生命保険料控除（所得税：令和8年分／住民税：令和9年度分）
+const ceil = Math.ceil;
+function newIT(P, six){ if (P<=0) return 0; return six ? (P<=30000?P: P<=60000?P/2+15000: P<=120000?P/4+30000:60000)
+                                                      : (P<=20000?P: P<=40000?P/2+10000: P<=80000?P/4+20000:40000); }
+function oldIT(P){ if (P<=0) return 0; return P<=25000?P: P<=50000?P/2+12500: P<=100000?P/4+25000:50000; }
+function newRT(P){ if (P<=0) return 0; return P<=12000?P: P<=32000?P/2+6000: P<=56000?P/4+14000:28000; }
+function oldRT(P){ if (P<=0) return 0; return P<=15000?P: P<=40000?P/2+7500: P<=70000?P/4+17500:35000; }
+function catDed(nP, oP, capIT, six){
+  const ni=ceil(newIT(nP,six)), oi=ceil(oldIT(oP)), nr=ceil(newRT(nP)), orr=ceil(oldRT(oP));
+  const it = (nP>0&&oP>0) ? Math.max(oi, Math.min(ni+oi, capIT)) : (nP>0?ni:oi);
+  const rt = (nP>0&&oP>0) ? Math.max(orr, Math.min(nr+orr, 28000)) : (nP>0?nr:orr);
+  return {it, rt, ni, oi};
+}
+function lifeCalc(pr, young){
+  const g = catDed(pr.gN||0, pr.gO||0, young?60000:40000, young);
+  const m = catDed(pr.mN||0, 0, 40000, false);
+  const pp = catDed(pr.pN||0, pr.pO||0, 40000, false);
+  return {g, m, p:pp, it:Math.min(120000, g.it+m.it+pp.it), rt:Math.min(70000, g.rt+m.rt+pp.rt), raw:g.it+m.it+pp.it};
+}
+function eqCalc(eq, eqOld){
+  const oi = eqOld<=0?0: eqOld<=10000?eqOld: eqOld<=20000?eqOld/2+5000:15000;
+  const orr = eqOld<=0?0: eqOld<=5000?eqOld: eqOld<=15000?eqOld/2+2500:10000;
+  return {it:Math.min(50000, Math.min(eq,50000)+oi), rt:Math.min(25000, Math.min(eq/2,25000)+orr)};
+}
+function lifeFromState(o, young){
+  if (o.lifeMode==="calc") { const L=lifeCalc(o.prem||{}, young); return [L.it, L.rt]; }
+  if (o.lifeMode==="pick") { const it = Math.min(120000, o.lifeDirect>0 ? o.lifeDirect : (o.lifePick||0)); return [it, Math.min(70000, Math.round(it*0.7))]; }
+  return [0,0];
+}
+
+function buildProfile(o){
+  const Wm = o.income, k = Object.assign({}, DEF.kids, o.kids||{});
+  const jobs = (o.jobs||[]).filter(j=>j.pay>0);
+  const jobsPay = jobs.reduce((a,j)=>a+j.pay,0);
+  const W = Wm + jobsPay;                                       // 給与の合計（全ての源泉徴収票）
+  const hasSpouse = !!o.spouse, isSP = !!o.sp && !hasSpouse;
+  const young = k.u16 + k.hs + k.univ > 0;                  // 23歳未満の扶養親族（15歳以下も含む）
+  const adj = (young && W > 8500000) ? (Math.min(W,10000000) - 8500000)*0.1 : 0;   // 所得金額調整控除
+  const other = Math.max(0, o.otherIncome||0);
+  const s = Math.max(0, Math.floor(kyuyoShotoku(W) - adj) + other);
+  const shaEst = shaEstimate(Wm, o.age40) + jobs.reduce((a,j)=>a+(j.sha>0?0:shaEstimate(j.pay,o.age40)),0);
+  const sha = ((o.sha!=null && o.sha>0) ? o.sha : shaEstimate(Wm, o.age40)) + jobs.reduce((a,j)=>a+(j.sha>0?j.sha:shaEstimate(j.pay,o.age40)),0);
+  const ideco = Math.max(0, o.kyosai||0);
+  const life = lifeFromState(o, young);
+  const eqd = eqCalc((o.prem&&o.prem.eq)||0, (o.prem&&o.prem.eqOld)||0);
+  const medDed = clamp((o.medical||0) - Math.min(100000, s*0.05), 0, 2000000);
+  let pIT = basicIT(s), pRT = basicRT(s), sa = 50000, members = 1;
+  let spInfo=null, uvInfo=null;
+  if (hasSpouse){ spInfo = spouseDed(s, o.spouseW||0); pIT+=spInfo.it; pRT+=spInfo.rt; sa+=spInfo.sa; if (spInfo.dependent) members++; }
+  pIT += k.hs*380000; pRT += k.hs*330000; sa += k.hs*50000; members += k.hs;
+  if (k.univ>0){
+    uvInfo = univDed(o.childW||0); pIT+=uvInfo.it; pRT+=uvInfo.rt; sa+=uvInfo.sa; if (uvInfo.dependent) members++;
+    const rest = k.univ-1; pIT+=rest*630000; pRT+=rest*450000; sa+=rest*180000; members+=rest;
+  }
+  pIT += k.adult*380000; pRT += k.adult*330000; sa += k.adult*50000; members += k.adult;
+  pIT += k.old*480000; pRT += k.old*380000; sa += k.old*100000; members += k.old;
+  pIT += k.oldLive*580000; pRT += k.oldLive*450000; sa += k.oldLive*130000; members += k.oldLive;
+  members += k.u16;                                            // 15歳以下：控除はないが非課税判定の人数に入る
+  if (isSP){ pIT+=350000; pRT+=300000; sa+=50000; }
+  const dedIT = sha + ideco + life[0] + eqd.it + medDed + pIT;
+  const dedRT = sha + ideco + life[1] + eqd.rt + medDed + pRT;
+  const rtTaxable = Math.max(0, Math.floor((s - dedRT)/1000)*1000);
+  let chosei = 0;
+  if (rtTaxable>0 && s<=25000000) chosei = rtTaxable<=2000000 ? Math.min(sa, rtTaxable)*0.05 : Math.max((sa-(rtTaxable-2000000))*0.05, 2500);
+  let swari = Math.max(0, rtTaxable*0.10 - chosei);
+  const hikazei = members===1 ? 450000 : 350000*members + 320000 + 100000;
+  let hikazeiFlag = false;
+  if (s <= hikazei || (isSP && s <= 1350000)){ swari = 0; hikazeiFlag = true; }
+  const tRate = itRate(rtTaxable - sa);
+  const needOther = other > 200000 || (W===0 && other>0);
+  const sidePay = jobs.filter(j=>j.type==="side").reduce((a,j)=>a+j.pay,0);
+  const needJobs = jobs.some(j=>j.type==="prevSelf") || (sidePay>0 && sidePay + other > 200000);
+  const shinkoku = o.forceShinkoku || medDed>0 || o.loan==="y1" || o.osCount>5 || needOther || needJobs;
+  const reasons = [];
+  if (medDed>0) reasons.push("医療費控除"); if (o.loan==="y1") reasons.push("住宅ローン控除1年目");
+  if (o.osCount>5) reasons.push("寄付先6自治体以上"); if (needOther) reasons.push("給与以外の所得");
+  if (needJobs) reasons.push(jobs.some(j=>j.type==="prevSelf")?"前職分の精算":"2か所から給与");
+  if (o.forceShinkoku && !reasons.length) reasons.push("確定申告予定");
+  return {W, Wm, jobs, jobsPay, eqd, young, s, other, sha, shaEst, ideco, life, medDed, dedIT, dedRT, rtTaxable, chosei, swari, sa, tRate, shinkoku, reasons,
+    loan:o.loan, loanAmt:o.loan==="none"?0:(o.loanAmt||0), spInfo, uvInfo, hikazeiFlag, hikazei, adj, members, isSP, kids:k, hasSpouse};
+}
+
+// 寄付額Dのときの税額（所得税＋住民税所得割）と内訳
+function taxes(P, D, route){
+  const g = Math.max(0, D - 2000);
+  const itDon = (route==="shinkoku" && D>2000) ? Math.max(0, Math.min(D, P.s*0.4) - 2000) : 0;
+  const itTaxable = Math.max(0, P.s - P.dedIT - itDon);
+  const itTax = itProg(itTaxable);
+  const loanIT = Math.min(P.loanAmt, itTax);
+  const itTotal = (itTax - loanIT) * 1.021;
+  const loanRT = Math.min(P.loanAmt - loanIT, P.rtTaxable*0.05, 97500, P.swari);
+  let basic=0, tok=0, shin=0;
+  if (D>2000 && P.swari>0){
+    basic = Math.max(0, Math.min(D, P.s*0.3) - 2000) * 0.10;
+    const k = 0.90 - P.tRate*1.021;
+    tok = Math.min(g*k, P.swari*0.2);
+    if (route==="onestop") shin = tok * (P.tRate*1.021) / k;
+  }
+  const rtTotal = Math.max(0, P.swari - loanRT - basic - tok - shin);
+  return {total: itTotal + rtTotal, itTotal, rtTotal, basic, tok, shin, itTaxable};
+}
+function analyze(o){
+  const P = buildProfile(o);
+  const route = P.shinkoku ? "shinkoku" : "onestop";
+  const k = 0.90 - P.tRate*1.021;
+  let limit = P.swari>0 ? Math.floor((P.swari*0.2/k + 2000)/1000)*1000 : 0;
+  if (limit < 3000) limit = 0;
+  const t0 = taxes(P, 0, route);
+  const cost = D => D - (t0.total - taxes(P, D, route).total);
+  const tl = taxes(P, limit, route);
+  const saveTotal = t0.total - tl.total;
+  const itSave = t0.itTotal - tl.itTotal;
+  const res = {P, route, limit, cost, costAtLimit: limit? cost(limit):0, saveTotal, itSave: route==="onestop" ? tl.shin : itSave, basic:tl.basic, tok:tl.tok, t0};
+  // 比較用：もう一方の手続き
+  if (limit){
+    const alt = route==="onestop" ? "shinkoku" : "onestop";
+    const a0 = taxes(P,0,alt).total, al = taxes(P,limit,alt).total;
+    res.altRoute = alt; res.altCost = limit - (a0 - al);
+  }
+  return res;
+}
+
+/* ================= ODOMETER ================= */
+const odo = $("odo"); let odoStr = "";
+function setOdo(n){
+  const str = fmt(n);
+  if (str.length !== odoStr.length){
+    odo.innerHTML = [...str].map(ch => /\d/.test(ch)
+      ? '<span class="d"><span class="strip">'+[0,1,2,3,4,5,6,7,8,9].map(x=>'<span>'+x+'</span>').join("")+'</span></span>'
+      : '<span class="c">'+ch+'</span>').join("");
+    void odo.offsetWidth;
+  }
+  odoStr = str;
+  const strips = odo.querySelectorAll(".strip"); let i = 0;
+  [...str].forEach(ch => { if (/\d/.test(ch)){ const s = strips[i]; s.style.transitionDelay = (i*45)+"ms"; s.style.transform = "translateY(-"+(+ch)+"em)"; i++; } });
+  $("limitSr").textContent = "寄付上限額の目安 "+str+"円";
+}
+
+/* ================= COUNT-UP ================= */
+const anims = new Map();
+function countTo(el, to, dur){
+  if (!el) return;
+  const prev = anims.get(el); if (prev) cancelAnimationFrame(prev.raf);
+  const from = prev ? prev.cur : (parseInt((el.textContent||"0").replace(/[^\d-]/g,""),10)||0);
+  if (from === Math.round(to)){ el.textContent = fmt(to); return; }
+  const rec = {cur:from, raf:0}; anims.set(el, rec);
+  const t0 = performance.now(); dur = dur||600;
+  (function step(now){
+    const p = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-p,3);
+    let v = from + (to-from)*e;
+    if (p<1 && Math.abs(to-from)>500) v = Math.round(v/10)*10 + Math.floor(Math.random()*10);
+    if (p>=1) v = to;
+    rec.cur = v; el.textContent = fmt(v);
+    if (p<1) rec.raf = requestAnimationFrame(step); else anims.delete(el);
+  })(t0);
+}
+
+/* ================= CATALOG ================= */
+// g:genre p:price t:tags(f冷凍 s定期便 q年内発送目安)
+const CAT = [
+  {g:"meat",n:"豚こま切れ 2kg",d:"小分けパックで毎日の料理に",p:10000,t:"fq"},
+  {g:"meat",n:"ブランド豚 しゃぶしゃぶ用 1.5kg",d:"鍋の季節にぴったり",p:12000,t:"fq"},
+  {g:"meat",n:"国産牛 切り落とし 1kg",d:"牛丼・肉じゃがに大活躍",p:13000,t:"fq"},
+  {g:"meat",n:"黒毛和牛ハンバーグ 12個",d:"焼くだけ簡単ごちそう",p:15000,t:"fq"},
+  {g:"meat",n:"黒毛和牛 すき焼き用 800g",d:"お正月のごちそうに",p:25000,t:"fq"},
+  {g:"meat",n:"A5黒毛和牛 サーロイン 3枚",d:"記念日のステーキに",p:40000,t:"f"},
+  {g:"meat",n:"黒毛和牛 定期便（6回）",d:"焼肉・ステーキ・しゃぶしゃぶ",p:60000,t:"fs"},
+  {g:"meat",n:"黒毛和牛 定期便（12回）",d:"毎月ごちそうが届く1年間",p:120000,t:"fs"},
+  {g:"rice",n:"無洗米 5kg",d:"研がずに炊ける時短米",p:6000,t:"q"},
+  {g:"rice",n:"特A米 10kg",d:"精米したてを産地直送",p:10000,t:"q"},
+  {g:"rice",n:"お米 定期便（10kg×3回）",d:"毎月届いて買い忘れなし",p:24000,t:"s"},
+  {g:"rice",n:"お米 定期便（10kg×6回）",d:"半年分のお米を確保",p:45000,t:"s"},
+  {g:"rice",n:"お米 定期便（10kg×12回）",d:"1年分を一気に",p:85000,t:"s"},
+  {g:"fish",n:"天然紅鮭 切り身 2kg",d:"朝ごはん・お弁当に",p:10000,t:"fq"},
+  {g:"fish",n:"北海道産 ホタテ 1kg",d:"刺身OKの大粒貝柱",p:12000,t:"fq"},
+  {g:"fish",n:"いくら醤油漬け 500g",d:"小分けで使いやすい",p:18000,t:"fq"},
+  {g:"fish",n:"国産うなぎ蒲焼 3尾",d:"タレ・山椒付き",p:20000,t:"fq"},
+  {g:"fish",n:"ボイル毛ガニ 2尾",d:"年末年始のごちそう",p:20000,t:"f"},
+  {g:"fish",n:"ずわいがに ポーション 1kg",d:"殻むき不要でカニしゃぶ",p:22000,t:"fq"},
+  {g:"fruit",n:"旬のみかん 5kg",d:"こたつのお供に",p:7000,t:"q"},
+  {g:"fruit",n:"りんご 5kg",d:"蜜入り・冬が旬",p:8000,t:"q"},
+  {g:"fruit",n:"いちご 4パック",d:"冬〜春の人気品",p:10000,t:""},
+  {g:"fruit",n:"シャインマスカット 2房（来夏発送）",d:"人気品は今のうちに予約",p:12000,t:""},
+  {g:"fruit",n:"旬のフルーツ 定期便（3回）",d:"桃・ぶどう・梨をお届け",p:30000,t:"s"},
+  {g:"daily",n:"ボックスティッシュ 30箱",d:"かさばる日用品こそ返礼品で",p:6000,t:"q"},
+  {g:"daily",n:"トイレットペーパー 48ロール",d:"買い物の手間が減る",p:8000,t:"q"},
+  {g:"daily",n:"洗剤・日用品セット",d:"地元メーカーの詰め合わせ",p:10000,t:"q"},
+  {g:"daily",n:"今治タオル セット",d:"新年に新しいタオルを",p:15000,t:"q"},
+  {g:"daily",n:"日用品 定期便（3回）",d:"紙製品・洗剤を定期お届け",p:20000,t:"s"},
+  {g:"sweets",n:"ご当地プリン 6個",d:"自分へのごほうびに",p:5000,t:"q"},
+  {g:"sweets",n:"老舗の焼き菓子詰め合わせ",d:"お年賀・手土産にも",p:6000,t:"q"},
+  {g:"sweets",n:"高級チョコレート詰め合わせ",d:"ショコラティエ監修",p:8000,t:"q"},
+  {g:"sweets",n:"牧場アイス 12個",d:"冬のこたつアイスに",p:10000,t:"fq"},
+  {g:"sweets",n:"スイーツ定期便（3回）",d:"季節の和洋菓子",p:25000,t:"s"},
+  {g:"appliance",n:"燕三条 フライパン・鍋",d:"一生ものの調理道具",p:25000,t:"q"},
+  {g:"appliance",n:"関・堺の包丁",d:"職人の切れ味",p:30000,t:"q"},
+  {g:"appliance",n:"地場メーカーの調理家電",d:"ホットプレート・トースター等",p:40000,t:"q"},
+  {g:"appliance",n:"高級炊飯器・家電",d:"地元工場で生産のモデル",p:100000,t:""},
+  {g:"trip",n:"体験・宿泊ギフト",d:"陶芸・アクティビティ等",p:50000,t:""},
+  {g:"trip",n:"旅先で使える旅行クーポン",d:"現地の宿・飲食で使える",p:100000,t:""},
+  {g:"trip",n:"温泉旅館 ペア宿泊",d:"1泊2食付き・露天風呂付き客室",p:150000,t:""}
+];
+const GENRES = [["meat","肉","i-meat"],["rice","米","i-rice"],["fish","海鮮","i-fish"],["fruit","果物","i-fruit"],
+  ["daily","日用品","i-daily"],["sweets","スイーツ","i-sweets"],["appliance","家電・道具","i-appliance"],["trip","旅・体験","i-trip"]];
+const GICON = Object.fromEntries(GENRES.map(g=>[g[0],g[2]]));
+const STYLE_W = {
+  balance:{},
+  gourmet:{meat:1.35,fish:1.35,fruit:1.2,sweets:1.1,rice:.85,daily:.5,appliance:.8},
+  kakei:{rice:1.4,daily:1.4,meat:1.1,fish:.9,fruit:.9,sweets:.7,appliance:.9,trip:.5},
+  newyear:{}
+};
+const TIERS = [[30000,"t1","i-rice","3万円未満","お手軽日常セット"],[60000,"t2","i-gift","3万〜6万円","大満足グルメ＆日用品セット"],
+  [100000,"t3","i-meat","6万〜10万円","贅沢ごちそうフルコースセット"],[Infinity,"t4","i-trip","10万円以上","高級定期便＆家電・体験セット"]];
+
+function pickCombo(budget){
+  const sw = STYLE_W[S.style]||{};
+  let pool = CAT.filter(it => it.p <= budget && (S.style!=="newyear" || it.t.includes("q")));
+  const w = it => (sw[it.g]||1) * (S.fav.includes(it.g)?1.45:1) * (S.style==="kakei" && it.t.includes("s") ? 1.1 : 1);
+  const target = budget/4;
+  // ジャンルごとに予算感に近い2品を候補に（最大16品）→ 全組合せを探索
+  const byG = {};
+  pool.map(it=>({...it, w:w(it)}))
+    .sort((a,b)=>Math.abs(Math.log(a.p/target)) - Math.abs(Math.log(b.p/target)))
+    .forEach(it=>{ (byG[it.g]=byG[it.g]||[]); if (byG[it.g].length<2) byG[it.g].push(it); });
+  pool = Object.values(byG).flat().sort((a,b)=>b.p-a.p);
+  const maxCnt = budget>300000 ? 7 : 6;
+  let best = null, bestScore = -1;
+  const gc = {};
+  (function dfs(i, cnt, sum, val, pick){
+    const distinct = Object.keys(gc).filter(k=>gc[k]>0).length;
+    const score = val + distinct*budget*0.05 - (budget-sum)*0.15;
+    if (cnt>0 && score > bestScore){ bestScore = score; best = pick.slice(); }
+    if (cnt>=maxCnt) return;
+    for (let j=i; j<pool.length; j++){
+      const it = pool[j];
+      if (sum + it.p > budget) continue;
+      if ((gc[it.g]||0) >= 2) continue;
+      gc[it.g] = (gc[it.g]||0)+1; pick.push(it);
+      dfs(j+1, cnt+1, sum+it.p, val + it.p*it.w, pick);
+      pick.pop(); gc[it.g]--;
+    }
+  })(0,0,0,0,[]);
+  return best || [];
+}
+
+function searchKw(n){
+  return n.replace(/（[^）]*）/g,"").replace(/[\d,.]+\s*(kg|g|個|尾|房|箱|ロール|パック|枚|回)/g,"").replace(/\s+/g," ").trim();
+}
+function shopLinks(n){
+  const k = searchKw(n);
+  const rk = "https://search.rakuten.co.jp/search/mall/"+encodeURIComponent("ふるさと納税 "+k)+"/";
+  const ch = "https://www.furusato-tax.jp/search?q="+encodeURIComponent(k);
+  return '<div class="shop"><a href="'+rk+'" target="_blank" rel="noopener noreferrer" class="rk">🔍 楽天ふるさと納税で探す</a>'+
+         '<a href="'+ch+'" target="_blank" rel="noopener noreferrer" class="ch">🔍 ふるさとチョイスで探す</a></div>';
+}
+function renderGenres(){
+  $("genreBox").innerHTML = GENRES.map(([k,l,ic]) =>
+    '<button type="button" class="genre'+(S.fav.includes(k)?' on':'')+'" data-g="'+k+'" aria-pressed="'+S.fav.includes(k)+'"><svg viewBox="0 0 48 48"><use href="#'+ic+'"/></svg>'+l+'</button>').join("");
+}
+let comboKey = "";
+function renderCombo(budget, isDone){
+  const key = [budget, S.style, S.fav.join(","), isDone].join("|");
+  if (key === comboKey) return; comboKey = key;
+  const area = $("comboArea");
+  if (budget < 5000){
+    area.innerHTML = '<div class="combo"><div class="combo-empty"><svg viewBox="0 0 48 48"><use href="#i-gift"/></svg><div>'+
+      (isDone ? '今年の枠はほぼ使い切りました！🎉<br><span style="font-size:12px;color:var(--muted);font-weight:600">ワンストップ申請（1/10必着）を忘れずに。</span>'
+              : '提案できる予算がありません。<br><span style="font-size:12px;color:var(--muted);font-weight:600">年収や家族構成を変えて試してみてください。</span>')+'</div></div></div>';
+    return;
+  }
+  const tier = TIERS.find(t => budget < t[0]);
+  const items = pickCombo(budget);
+  const total = items.reduce((a,b)=>a+b.p,0);
+  const frozen = items.filter(i=>i.t.includes("f")).length;
+  const tagHtml = t => (t.includes("f")?'<i class="f">冷凍</i>':'')+(t.includes("s")?'<i class="s">定期便</i>':'')+(t.includes("q")?'<i class="q">年内発送目安</i>':'');
+  const styleName = {balance:"バランス",gourmet:"ごちそう重視",kakei:"家計の味方",newyear:"年内着優先"}[S.style];
+  area.innerHTML = '<div class="combo">'+
+    '<div class="combo-head '+tier[1]+'"><svg viewBox="0 0 48 48"><use href="#'+tier[2]+'"/></svg><div>'+
+      '<div class="tier">予算 ¥'+fmt(budget)+'（'+tier[3]+'）・'+styleName+'</div><div class="name">'+tier[4]+'</div></div></div>'+
+    (frozen>=3 ? '<div class="combo-warn">🧊 冷凍品が'+frozen+'つあります。届く時期をずらすか、冷凍庫の空きを確認しておきましょう。</div>' : '')+
+    '<ul>'+items.map((it,i)=>'<li style="animation-delay:'+(i*55)+'ms"><svg viewBox="0 0 48 48"><use href="#'+GICON[it.g]+'"/></svg>'+
+      '<div class="n">'+it.n+'<small>'+it.d+'</small><div class="tags">'+tagHtml(it.t)+'</div></div>'+
+      '<div class="p num">約'+fmt(it.p)+'円<small>寄付額</small></div>'+shopLinks(it.n)+'</li>').join("")+'</ul>'+
+    '<div class="combo-foot"><div class="row"><span>合計の目安<br><span style="font-size:11px;color:var(--muted);font-weight:700">予算の残り ¥'+fmt(budget-total)+'</span></span><span class="tot num">¥'+fmt(total)+'</span></div>'+
+    '<div class="meter"><i style="width:'+Math.min(100,total/budget*100)+'%"></i></div></div></div>';
+}
+
+/* ================= CHARTS ================= */
+function niceMax(v){ const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1,1.2,1.6,2,2.4,3.2,4,6,8,10]) if (m*p >= v) return m*p; return v; }
+function drawCost(R, donated){
+  const W=340,H=196,L=44,Rm=10,T=24,B=30, pw=W-L-Rm, ph=H-T-B;
+  const lim = R.limit || 10000;
+  const xmax = niceMax(Math.max(lim*1.6, donated*1.15, 20000));
+  const N = 60, pts=[];
+  for (let i=0;i<=N;i++){ const D = xmax*i/N; pts.push([D, D<2000? D : R.cost(D)]); }
+  const ymax = niceMax(Math.max(6000, pts[N][1]*1.05));
+  const X = d => L + d/xmax*pw, Y = c => T + ph - c/ymax*ph;
+  let grid = "";
+  for (let i=0;i<=4;i++){ const yv=ymax*i/4, y=Y(yv); grid += '<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+y+'" y2="'+y+'" stroke="#eef0f5"/><text x="'+(L-6)+'" y="'+(y+3.5)+'" text-anchor="end" font-size="9.5" fill="#8a93a8">'+(yv>=10000?man(yv)+'万':fmt(yv))+'</text>'; }
+  for (let i=0;i<=4;i++){ const xv=xmax*i/4, x=X(xv); grid += '<text x="'+x+'" y="'+(H-12)+'" text-anchor="middle" font-size="9.5" fill="#8a93a8">'+man(xv)+'万</text>'; }
+  const path = pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(" ");
+  const area = path + ' L'+X(xmax)+' '+Y(0)+' L'+X(0)+' '+Y(0)+' Z';
+  const dc = donated>0 ? R.cost(donated) : 0;
+  const limX = X(R.limit);
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="寄付額と自己負担のグラフ">'+
+    '<defs><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2554a" stop-opacity=".25"/><stop offset="1" stop-color="#e2554a" stop-opacity="0"/></linearGradient></defs>'+
+    '<rect x="'+L+'" y="'+T+'" width="'+(limX-L)+'" height="'+ph+'" fill="#e3f7ef" opacity=".7"/>'+grid+
+    '<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+Y(2000)+'" y2="'+Y(2000)+'" stroke="#12a37a" stroke-dasharray="4 3"/>'+
+    '<text x="'+(W-Rm)+'" y="'+(Y(2000)-4)+'" text-anchor="end" font-size="9.5" font-weight="800" fill="#0b7353">2,000円ライン</text>'+
+    '<path d="'+area+'" fill="url(#gC)"/><path d="'+path+'" fill="none" stroke="#e2554a" stroke-width="3" stroke-linejoin="round"/>'+
+    (R.limit?'<line x1="'+limX+'" x2="'+limX+'" y1="'+T+'" y2="'+(T+ph)+'" stroke="#14213d" stroke-dasharray="3 3"/>'+
+      '<g transform="translate('+limX+' '+(T+2)+')"><rect x="-34" y="0" width="68" height="18" rx="9" fill="#14213d"/><text y="12.5" text-anchor="middle" font-size="10" font-weight="900" fill="#f6d27a">上限 '+man(R.limit)+'万</text></g>':'')+
+    (donated>0?'<g class="mv" style="transform:translate('+X(donated)+'px,'+Y(dc)+'px)"><circle r="7" fill="#fff" stroke="#f4842a" stroke-width="3"/><text y="-12" text-anchor="middle" font-size="10" font-weight="900" fill="#b95d12">いま</text></g>':'')+
+    '<text x="'+(L+pw/2)+'" y="'+(H-1)+'" text-anchor="middle" font-size="9.5" fill="#6b7285">寄付額</text>'+
+    '<text x="4" y="10" font-size="9.5" font-weight="800" fill="#6b7285">自己負担（円）</text></svg>';
+}
+function drawIncome(cur){
+  const W=340,H=196,L=44,Rm=12,T=24,B=30,pw=W-L-Rm,ph=H-T-B;
+  const pts = [];
+  for (let m=0;m<=2000;m+=25){ pts.push([m, analyze(Object.assign({},S,{income:m*10000, sha:null})).limit]); }
+  const ymax = niceMax(Math.max(...pts.map(p=>p[1]), 10000)*1.05);
+  const X = m => L + m/2000*pw, Y = v => T + ph - v/ymax*ph;
+  let grid="";
+  for (let i=0;i<=4;i++){ const yv=ymax*i/4,y=Y(yv); grid+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+y+'" y2="'+y+'" stroke="#eef0f5"/><text x="'+(L-6)+'" y="'+(y+3.5)+'" text-anchor="end" font-size="9.5" fill="#8a93a8">'+man(yv)+'万</text>'; }
+  [0,500,1000,1500,2000].forEach(m=>{ grid+='<text x="'+X(m)+'" y="'+(H-12)+'" text-anchor="middle" font-size="9.5" fill="#8a93a8">'+m+'万</text>'; });
+  const path = pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(" ");
+  const cm = S.income/10000;
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="年収別の寄付上限グラフ">'+
+    '<defs><linearGradient id="gI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4842a" stop-opacity=".35"/><stop offset="1" stop-color="#f4842a" stop-opacity="0"/></linearGradient></defs>'+grid+
+    '<path d="'+path+' L'+X(2000)+' '+Y(0)+' L'+X(0)+' '+Y(0)+' Z" fill="url(#gI)"/><path d="'+path+'" fill="none" stroke="#f4842a" stroke-width="3"/>'+
+    '<line x1="'+X(cm)+'" x2="'+X(cm)+'" y1="'+Y(cur)+'" y2="'+(T+ph)+'" stroke="#14213d" stroke-dasharray="3 3"/>'+
+    '<g class="mv" style="transform:translate('+X(cm)+'px,'+Y(cur)+'px)"><circle r="7" fill="#fff" stroke="#14213d" stroke-width="3"/><text y="-12" text-anchor="'+(cm>1700?'end':'middle')+'" font-size="10" font-weight="900" fill="#14213d">あなた</text></g>'+
+    '<text x="'+(L+pw/2)+'" y="'+(H-1)+'" text-anchor="middle" font-size="9.5" fill="#6b7285">給与年収</text><text x="4" y="10" font-size="9.5" font-weight="800" fill="#6b7285">上限額（円）</text></svg>';
+}
+
+/* ================= RENDER ================= */
+let R = null, lastLimit = -1, wasDone = false, chartTimer = 0;
+function donatedTotal(){ return S.manual + S.log.reduce((a,b)=>a+b.amt,0); }
+function update(opts){
+  opts = opts||{};
+  if (S.log.length){ const n = new Set(S.log.map(l=>l.name)).size; S.osCount = Math.max(n,1); }
+  R = analyze(S);
+  const P = R.P, limit = R.limit, donated = donatedTotal();
+
+  if (limit !== lastLimit){ setOdo(limit); lastLimit = limit; }
+  countTo($("deductVal"), Math.max(0, limit - R.costAtLimit));
+  countTo($("giftVal"), Math.floor(limit*0.3/100)*100);
+  countTo($("gLimit"), limit, 400); $("stLimit").textContent = fmt(limit);
+  countTo($("lgIT"), R.itSave); countTo($("lgRB"), R.basic); countTo($("lgRS"), R.tok);
+  $("lgITw").firstChild.textContent = R.route==="onestop" ? "所得税相当分（住民税から控除）¥" : "所得税の還付 ¥";
+  const tot = (R.itSave+R.basic+R.tok)||1;
+  $("barIT").style.width=(R.itSave/tot*100)+"%"; $("barRB").style.width=(R.basic/tot*100)+"%"; $("barRS").style.width=(R.tok/tot*100)+"%";
+
+  // 実質負担
+  const c = Math.round(R.costAtLimit/10)*10;
+  countTo($("costVal"), limit ? c : 2000);
+  $("kpiCost").classList.toggle("bad", limit && c > 2100);
+  $("routeBadge").textContent = R.route==="onestop" ? "✉ ワンストップ特例" : "📄 確定申告（"+P.reasons.join("・")+"）";
+
+  // 安全ライン：年収5%下振れ時の上限 と 上限95% の小さい方
+  const down = analyze(Object.assign({},S,{income:S.income*0.95, sha:S.sha?S.sha*0.95:null})).limit;
+  const safe = Math.max(0, Math.floor(Math.min(limit*0.95, down)/1000)*1000);
+  $("safeLine").innerHTML = limit ? '安全ライン：<b class="num">¥'+fmt(safe)+'</b>（年収が5%下振れしても枠内に収まる目安）' : '';
+  $("gSafe").textContent = limit ? "安全ライン ¥"+fmt(safe) : "";
+
+  // 警告
+  const wl = $("warnLow");
+  if (!limit){ wl.className="alert-box red show"; wl.textContent = P.hikazeiFlag ? "住民税（所得割）がかからない見込みのため、ふるさと納税で税金は減りません。寄付額はほぼ全額が自己負担になります。" : "住民税（所得割）がとても少ないため、ふるさと納税のメリットはほとんどありません。"; }
+  else if (limit < 15000){ wl.className="alert-box red show"; wl.textContent = "上限が小さめです。2,000円の自己負担に対して返礼品の価値が見合うか、確認してから寄付しましょう。"; }
+  else wl.className="alert-box red";
+  const wr = $("warnRoute"); wr.className="alert-box gold";
+  if (limit && R.route==="onestop" && R.altCost - R.costAtLimit >= 300){
+    wr.className="alert-box gold show";
+    wr.innerHTML = "💡 あなたは<b>ワンストップ特例が有利</b>です。確定申告で寄附金控除を申告すると、所得税率の判定の違い（令和8年の基礎控除の上乗せなど）で実質負担が約<b>¥"+fmt(R.altCost)+"</b>に増える見込みです。";
+  } else if (limit && R.route==="shinkoku" && R.costAtLimit > 2300){
+    wr.className="alert-box gold show";
+    const loanHit = P.loanAmt>0 && taxes(P,0,"shinkoku").itTotal < (R.limit-2000)*0.05;
+    wr.innerHTML = "💡 確定申告では、上限まで寄付しても実質負担が約<b>¥"+fmt(R.costAtLimit)+"</b>になる見込みです。"+
+      (loanHit ? "住宅ローン控除で所得税がほぼ0になり、ふるさと納税の所得税分が控除しきれないためです。" : "所得税で実際にかかる税率と、住民税の特例分で使う判定税率が異なる（令和8年の基礎控除の上乗せなど）ためです。")+
+      (S.forceShinkoku && !P.medDed && S.loan!=="y1" && S.osCount<=5 ? "" : "<br><small>※ 医療費控除などで申告する場合は避けられませんが、返礼品の価値と比べて判断しましょう。</small>");
+  }
+
+  // ゲージ
+  const dR = $("donatedRange");
+  const maxD = Math.max(10000, Math.ceil(limit*1.3/1000)*1000);
+  dR.max = maxD; if (S.manual > maxD) S.manual = maxD; dR.value = S.manual; setFill(dR);
+  $("manualLbl").textContent = fmt(S.manual);
+  countTo($("donatedVal"), donated, 400);
+  const pct = limit>0 ? donated/limit*100 : (donated>0?100:0);
+  $("gFill").style.width = Math.min(100,pct)+"%"; $("gPct").textContent = Math.round(pct)+"%";
+  $("gauge").classList.toggle("over", pct>100);
+  $("gSafeMk").style.left = limit ? (Math.min(100, safe/limit*100))+"%" : "0";
+
+  // 残り
+  const remain = limit - donated, box=$("remainBox"), rv=$("remainV"); box.className="remain";
+  let isDone=false;
+  if (remain < 0){
+    box.classList.add("over"); $("remainT").textContent = "上限を超えています";
+    const extra = R.cost(donated) - (limit? R.costAtLimit : 0);
+    rv.innerHTML = '¥'+fmt(-remain)+'<span class="s"> オーバー → 自己負担 約¥'+fmt(R.cost(donated))+'</span>';
+    $("stRemain").textContent = "超過";
+  } else if (remain < 2000 && limit>0){
+    box.classList.add("done"); isDone = true; $("remainT").textContent = "ほぼ上限まで寄付済み"; rv.innerHTML = '枠を使い切りました！🎉';
+    $("stRemain").textContent = "完了🎉";
+  } else {
+    $("remainT").textContent = "今年の残り枠";
+    if (!$("remainVal")) rv.innerHTML = 'あと¥<span id="remainVal">0</span><span class="s">円 寄付できます！</span>';
+    countTo($("remainVal"), remain, 450);
+    $("stRemain").textContent = "¥"+fmt(remain);
+  }
+  if (isDone && !wasDone && donated>0 && !opts.silent) confetti();
+  wasDone = isDone;
+
+  renderCombo(Math.max(0, S.basis==="limit" ? limit : remain), isDone);
+  renderLog(); renderOS(); renderDetail(); renderInsight(safe); u16Effect(); renderLifeCalc(); renderJobSum();
+  $("shaHint").innerHTML = (S.sha ? "入力値を使用（概算なら ¥"+fmt(P.shaEst)+"）" : "未入力のため年収から概算：<b>¥"+fmt(P.shaEst)+"</b>")+"。国民健康保険・国民年金の人は実額を入れてください。";
+  $("kyosaiWarn").innerHTML = (S.sha && S.kyosai) ? '<span class="pill warn">二重計上に注意</span> 源泉徴収票の「社会保険料等の金額」には、会社天引きのiDeCo等が「内○○円」として含まれています。その分は社会保険料から引いて入力してください。' : "";
+  $("loanHint").style.color = (S.loan!=="none" && !S.loanAmt) ? "#c2392d" : "";
+  clearTimeout(chartTimer); chartTimer = setTimeout(renderChart, opts.fast?0:60);
+  save();
+}
+function renderChart(){
+  const donated = donatedTotal();
+  if (S.chart==="cost"){
+    $("chartBox").innerHTML = drawCost(R, donated);
+    $("chartCap").innerHTML = R.limit
+      ? '緑の範囲（上限 <b>¥'+fmt(R.limit)+'</b> まで）なら自己負担は約<b>¥'+fmt(R.costAtLimit)+'</b>。超えると1万円ごとに約<b>¥'+fmt(R.cost(R.limit+10000)-R.costAtLimit)+'</b>ずつ負担が増えます。'
+      : '住民税の所得割がほぼないため、寄付額がそのまま負担になります。';
+  } else {
+    $("chartBox").innerHTML = drawIncome(R.limit);
+    const up = analyze(Object.assign({},S,{income:S.income+500000, sha:null})).limit - analyze(Object.assign({},S,{sha:null})).limit;
+    $("chartCap").innerHTML = '同じ家族構成なら、年収が<b>50万円</b>増えると上限は約<b>¥'+fmt(Math.max(0,up))+'</b>増えます。年収が高いほど所得税率が上がり、上限の伸びも大きくなります。';
+  }
+}
+function renderDetail(){
+  const P = R.P;
+  const row = (a,b)=>'<tr><td>'+a+'</td><td class="num">'+b+'</td></tr>';
+  const hd = a => '<tr class="hd"><td colspan="2">'+a+'</td></tr>';
+  let h = hd("所得") + row("給与収入"+(P.jobs.length?"（"+(P.jobs.length+1)+"か所の合計）":""), "¥"+fmt(P.W)) + row("給与所得（控除後）"+(P.adj?"<br><small>所得金額調整控除 −¥"+fmt(P.adj)+" 反映</small>":""), "¥"+fmt(P.s))
+    + row("社会保険料"+(S.sha?"（入力値）":"（概算）"), "¥"+fmt(P.sha));
+  if (P.other) h += row("給与以外の所得", "¥"+fmt(P.other));
+  if (P.ideco) h += row("小規模企業共済等掛金", "¥"+fmt(P.ideco));
+  if (P.life[0]) h += row("生命保険料控除", "所得税¥"+fmt(P.life[0])+" / 住民税¥"+fmt(P.life[1]));
+  if (P.eqd.it) h += row("地震保険料控除", "所得税¥"+fmt(P.eqd.it)+" / 住民税¥"+fmt(P.eqd.rt));
+  if (P.loanAmt) h += row("住宅ローン控除（可能額）", "¥"+fmt(P.loanAmt));
+  h += row("家族", famText());
+  if (P.medDed) h += row("医療費控除", "¥"+fmt(P.medDed));
+  if (P.spInfo) h += row("配偶者："+P.spInfo.kind, "所得税¥"+fmt(P.spInfo.it)+" / 住民税¥"+fmt(P.spInfo.rt));
+  if (P.uvInfo) h += row("19〜22歳の子："+P.uvInfo.kind, "所得税¥"+fmt(P.uvInfo.it)+" / 住民税¥"+fmt(P.uvInfo.rt));
+  h += hd("住民税（令和9年度）") + row("課税所得", "¥"+fmt(P.rtTaxable)) + row("調整控除", "¥"+fmt(P.chosei)) + row("所得割額", "¥"+fmt(P.swari))
+    + row("特例分の上限（所得割×20%）", "¥"+fmt(P.swari*0.2)) + row("特例分の判定税率", Math.round(P.tRate*100)+"%");
+  h += hd("所得税（令和8年分）") + row("課税所得（寄付前）", "¥"+fmt(Math.floor(R.t0.itTaxable/1000)*1000)) + row("所得税率", Math.round(itRate(R.t0.itTaxable)*100)+"%")
+    + row("所得税＋復興税（寄付前）", "¥"+fmt(R.t0.itTotal));
+  h += hd("ふるさと納税") + row("上限額の計算", "所得割×20%÷(90%−"+Math.round(P.tRate*100)+"%×1.021)＋2,000") + row("手続き", R.route==="onestop"?"ワンストップ特例":"確定申告");
+  $("detailTable").innerHTML = h;
+  // cross check
+  const v = S.shotokuwari;
+  if (v && v>0){
+    const k = 0.90 - P.tRate*1.021;
+    const alt = Math.floor((v*0.2/k + 2000)/1000)*1000;
+    const diff = alt - R.limit;
+    $("crossHint").innerHTML = '通知書ベースの上限：<b class="num" style="color:var(--navy);font-size:15px">¥'+fmt(alt)+'</b>（本ツールとの差 '+(diff>=0?'+':'−')+'¥'+fmt(Math.abs(diff))+'）。差が大きい場合は、低いほうを目安にすると安心です。';
+  } else $("crossHint").textContent = "去年の所得をもとにした値ですが、年収が大きく変わっていなければ、精度の高い答え合わせになります。";
+}
+function renderInsight(safe){
+  const P = R.P, out = [];
+  const tips = [];
+  if (!R.limit) tips.push("今年は寄付で税金が減らない見込みです。返礼品目的なら、寄付額のほぼ全額が自己負担になる点に注意してください。");
+  else {
+    if (S.kids.univ>0){
+      if (P.uvInfo && P.uvInfo.kind==="特定親族特別控除") tips.push("お子さんのバイト年収が136万円を超えていますが、令和7年創設の特定親族特別控除により控除が受けられます（年収197万円まで段階的に縮小）。");
+      else if (P.uvInfo && P.uvInfo.dependent) tips.push("大学生のお子さんはバイト年収136万円以下なら特定扶養控除（所得税63万円）。それを超えても160万円程度までは同額の控除が続きます。");
+    }
+    if (R.route==="onestop") tips.push("確定申告不要なら、寄付先ごとにワンストップ申請を。オンライン申請ならスマホとマイナンバーカードで数分で終わります。");
+    else tips.push("確定申告ではマイナポータル連携で寄附金控除の証明書を自動取得できます。ポータルサイトの「年間寄附金証明書」を使えば1枚にまとまって楽です。");
+    if (R.limit >= 50000) tips.push("上限が大きい人ほど「定期便」がおすすめ。決済は年内でも、お届けは来年に分散できるので冷凍庫があふれません。");
+    if (P.adj>0) tips.push("年収850万円超で23歳未満（15歳以下も含む）のお子さんがいるため、所得金額調整控除（−¥"+fmt(P.adj)+"）を反映しています。");
+    if (P.kids.u16>0 && !P.adj && !P.hikazeiFlag) tips.push("15歳以下のお子さんは扶養控除がないため、上限額には影響していません（入力は正しく反映済み）。");
+    if (P.ideco>0) tips.push("共済等掛金（¥"+fmt(P.ideco)+"）を所得控除として反映済み。掛金で住民税が下がる分、上限は少し下がります（節税効果の方が大きいので心配無用）。");
+    if (safe && R.limit - safe >= 5000) tips.push("年収が確定していない12月は、安全ライン（¥"+fmt(safe)+"）までにしておくと、超過のリスクをほぼ避けられます。");
+  }
+  $("insightText").innerHTML = tips.slice(0,3).map(t=>"・"+t).join("<br>");
+}
+function renderLog(){
+  const ul = $("logList");
+  ul.innerHTML = S.log.map((l,i)=>'<li><span class="nm">'+escapeHtml(l.name)+'</span><span class="am num">¥'+fmt(l.amt)+'</span><button type="button" data-del="'+i+'" aria-label="削除">×</button></li>').join("");
+  const sum = S.log.reduce((a,b)=>a+b.amt,0), n = new Set(S.log.map(l=>l.name)).size;
+  const s = $("logSum");
+  if (S.log.length){ s.style.display="flex"; s.innerHTML = '<span>記録 '+S.log.length+'件・'+n+'自治体 '+(n>5?'<span class="pill ng">ワンストップ不可</span>':'<span class="pill">ワンストップOK</span>')+'</span><span class="num">¥'+fmt(sum)+'</span>'; }
+  else s.style.display="none";
+}
+function renderOS(){
+  $("cntVal").textContent = S.osCount;
+  document.querySelectorAll("#osList li").forEach(li=>li.classList.toggle("on", !!S.os[li.dataset.k]));
+  const all = ["emp","nomed","form"].every(k=>S.os[k]);
+  const r = $("osRes"); r.className="os-res";
+  if (S.osCount>5){ r.classList.add("ng"); r.textContent="寄付先が6自治体以上 → ワンストップ特例は使えません。確定申告で寄附金控除を申告しましょう。"; }
+  else if (R && R.P.medDed>0 || S.loan==="y1"){ r.classList.add("ng"); r.textContent="医療費控除・住宅ローン控除1年目で確定申告するため、ワンストップ特例は使えません（申告書にふるさと納税も記載）。"; }
+  else if (all){ r.classList.add("ok"); r.textContent="✅ ワンストップ特例を使えます！ 申請は2027年1月10日必着です。"; }
+  else r.textContent = "5自治体以内でOK。すべてにチェックが付けば特例を利用できます。";
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function setFill(el){ el.style.setProperty("--p", ((el.value-el.min)/(el.max-el.min)*100)+"%"); }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),1800); }
+function confetti(){
+  const cols=["#f4842a","#e9b949","#12a37a","#3a8fd6","#e2554a","#f6d27a"];
+  for (let i=0;i<40;i++){
+    const c=document.createElement("i"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw"; c.style.background=cols[i%cols.length];
+    c.style.animationDelay=(Math.random()*0.5)+"s"; c.style.animationDuration=(1.4+Math.random())+"s";
+    document.body.appendChild(c); setTimeout(()=>c.remove(),3200);
+  }
+}
+
+/* ================= BINDINGS ================= */
+const incR=$("incomeRange"), incN=$("incomeNum");
+function setIncome(m, from){
+  m = clamp(isNaN(+m)?0:Math.round(+m), 0, 2000); S.income = m*10000;
+  if (from!=="range") incR.value=m; if (from!=="num") incN.value=m; setFill(incR); update();
+}
+incR.addEventListener("input", ()=>setIncome(+incR.value,"range"));
+incN.addEventListener("input", ()=>{ const v=parseInt(incN.value,10); if (v>=0&&v<=2000) setIncome(v,"num"); });
+incN.addEventListener("change", ()=>setIncome(parseInt(incN.value,10)||0));
+document.querySelectorAll(".stepper button").forEach(b=>b.addEventListener("click",()=>setIncome(S.income/10000+(+b.dataset.step))));
+
+function bindChips(id, key, conv, after){
+  const c=$(id);
+  c.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", String(S[key])===x.dataset.v));
+  c.addEventListener("click", e=>{
+    const b=e.target.closest(".chip"); if(!b) return;
+    c.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", x===b));
+    S[key] = conv ? conv(b.dataset.v) : b.dataset.v; after&&after(); update();
+  });
+}
+/* ---------- 家族 ---------- */
+const KIDKEYS = ["u16","hs","univ","adult","oldLive","old"];
+function famText(){
+  const k=S.kids, a=[];
+  a.push(S.spouse ? "配偶者あり" : (S.sp ? "ひとり親" : "独身/共働き"));
+  if (k.u16) a.push("15歳以下"+k.u16+"人"); if (k.hs) a.push("16〜18歳"+k.hs+"人"); if (k.univ) a.push("19〜22歳"+k.univ+"人");
+  if (k.adult) a.push("23〜69歳の扶養"+k.adult+"人"); if (k.oldLive) a.push("70歳以上同居"+k.oldLive+"人"); if (k.old) a.push("70歳以上別居"+k.old+"人");
+  return a.join("・");
+}
+function detectPreset(){
+  for (const [name,p] of Object.entries(PRESETS)){
+    if (p.spouse===S.spouse && p.sp===(S.sp&&!S.spouse) && KIDKEYS.every(x=>p.kids[x]===S.kids[x])) return name;
+  }
+  return "custom";
+}
+function syncFamilyFields(){
+  S.preset = detectPreset();
+  $("familyChips").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", x.dataset.v===S.preset));
+  $("famSummary").textContent = famText() + (S.preset==="custom" ? "（カスタム）" : "");
+  $("fSpouse").checked = S.spouse; $("fSp").checked = S.sp && !S.spouse;
+  $("spRow").style.display = S.spouse ? "none" : "";
+  document.querySelectorAll("#famb .frow[data-k]").forEach(r=>{ r.querySelector(".c").textContent = S.kids[r.dataset.k]; r.classList.toggle("has", S.kids[r.dataset.k]>0); });
+  $("spouseField").classList.toggle("show", S.spouse);
+  $("childField").classList.toggle("show", S.kids.univ>0);
+  $("childField").querySelector(".label").firstChild.textContent = S.kids.univ>1 ? "19〜22歳の子（1人目）のバイト年収 " : "19〜22歳の子のバイト年収 ";
+}
+function u16Effect(){
+  const el = $("u16effect"); if (!R) return;
+  const n = S.kids.u16;
+  const alt = analyze(Object.assign({}, S, {kids:Object.assign({}, S.kids, {u16: n>0 ? 0 : 1})})).limit;
+  const withK = n>0 ? R.limit : alt, without = n>0 ? alt : R.limit;
+  const d = withK - without;
+  el.innerHTML = "▶ <b>あなたの場合</b>：15歳以下の子"+(n>0?"を入れない":"を1人入れる")+"と、上限は "+
+    (d===0 ? "<b>変わりません</b>（気にせずOK）" : "<b>¥"+fmt(n>0?without:withK)+"</b>（"+(d>0?(n>0?"−":"+"):(n>0?"+":"−"))+"¥"+fmt(Math.abs(d))+"）になります");
+}
+$("familyChips").addEventListener("click", e=>{
+  const b=e.target.closest(".chip"); if(!b) return;
+  const p = PRESETS[b.dataset.v];
+  S.spouse=p.spouse; S.sp=p.sp; S.kids=Object.assign({}, p.kids);
+  syncFamilyFields(); update();
+});
+$("fSpouse").addEventListener("change", e=>{ S.spouse=e.target.checked; if (S.spouse) S.sp=false; syncFamilyFields(); update(); });
+$("fSp").addEventListener("change", e=>{ S.sp=e.target.checked; if (S.sp && !(S.kids.u16+S.kids.hs+S.kids.univ+S.kids.adult)) S.kids.u16=1; syncFamilyFields(); update(); });
+$("famb").addEventListener("click", e=>{
+  const b=e.target.closest(".ctr button"); if(!b) return;
+  const k=b.closest(".frow").dataset.k; S.kids[k]=clamp(S.kids[k]+(+b.dataset.d),0,6);
+  syncFamilyFields(); update();
+});
+/* 生まれ年 早見 */
+(function(){
+  const sel=$("byearSel"); let h='<option value="">生まれ年を選ぶ</option>';
+  for (let y=2026;y>=1940;y--){ const wa = y>=2019?"令和"+(y-2018===1?"元":y-2018):y>=1989?"平成"+(y-1988===1?"元":y-1988):"昭和"+(y-1925); h+='<option value="'+y+'">'+y+'年（'+wa+'年）</option>'; }
+  sel.innerHTML=h;
+  sel.addEventListener("change", ()=>{
+    const y=+sel.value, r=$("byearRes"); if(!y){ r.textContent="生まれ年を選ぶと、どこに入れるかを表示します"; return; }
+    const age = 2026-y;  // 12/31時点の年齢（1月1日生まれは+1歳）
+    const cat = a => a<=15?["u16","15歳以下の子","扶養控除なし。上限にはほぼ影響しません"]:a<=18?["hs","16〜18歳の子","扶養控除（所得税38万円・住民税33万円）"]:a<=22?["univ","19〜22歳の子","特定扶養控除（所得税63万円・住民税45万円）"]:a<=69?["adult","23〜69歳の扶養家族","一般の扶養控除。収入が少ない場合のみ"]:["old","70歳以上","老人扶養控除（同居なら同居の欄へ）"];
+    const c=cat(age), c1=cat(age+1);
+    r.innerHTML = '2026年末で <b>'+age+'歳</b> → <b class="go">「'+c[1]+'」</b>に入れます<br><small>'+c[2]+'</small>'+
+      (c1[0]!==c[0] ? '<br><small class="warn">※ '+y+'年1月1日生まれの人だけは「'+c1[1]+'」になります（税法上、誕生日の前日に年をとるため）</small>' : '');
+  });
+})();
+function syncOther(){
+  $("otherNote").classList.toggle("show", S.other==="yes");
+  if (S.other==="yes" && !$("adv").open && !syncOther.done){ $("adv").open = true; syncOther.done = true; }
+}
+function syncLoan(){ $("loanField").classList.toggle("show", S.loan!=="none"); }
+bindChips("otherChips","other",null,syncOther);
+/* ---------- 生命保険・地震保険 ---------- */
+function parseSum(v){
+  v = String(v||"").replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[，,円\s]/g,"").replace(/[＋]/g,"+");
+  return v.split("+").reduce((a,x)=>a+(parseInt(x,10)||0),0);
+}
+function syncLifeMode(){
+  $("lifeSeg").querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.dataset.v===S.lifeMode));
+  $("lifePick").classList.toggle("show", S.lifeMode==="pick");
+  $("lifeCalc").classList.toggle("show", S.lifeMode==="calc");
+  $("lifeChips").querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", !S.lifeDirect && +c.dataset.v===S.lifePick));
+}
+$("lifeSeg").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; S.lifeMode=b.dataset.v; syncLifeMode(); update(); });
+$("lifeChips").addEventListener("click", e=>{ const b=e.target.closest(".chip"); if(!b) return; S.lifePick=+b.dataset.v; S.lifeDirect=0; $("lifeDirect").value=""; syncLifeMode(); update(); });
+$("lifeDirect").addEventListener("input", e=>{ S.lifeDirect=parseSum(e.target.value); syncLifeMode(); update(); });
+document.querySelectorAll("#lifeCalc input[data-k]").forEach(inp=>{
+  if (S.prem[inp.dataset.k]) inp.value = S.prem[inp.dataset.k];
+  inp.addEventListener("input", ()=>{ S.prem[inp.dataset.k]=parseSum(inp.value); update(); });
+  inp.addEventListener("blur", ()=>{ if (/\+/.test(inp.value)) inp.value = S.prem[inp.dataset.k] || ""; });
+});
+[["eqInput","eq"],["eqOldInput","eqOld"]].forEach(([id,k])=>{ const el=$(id); if (S.prem[k]) el.value=S.prem[k];
+  el.addEventListener("input",()=>{ S.prem[k]=parseSum(el.value); update(); }); });
+function renderLifeCalc(){
+  if (!R) return;
+  const young = R.P.young, L = lifeCalc(S.prem, young);
+  $("youngBadge").innerHTML = young ? '<div class="lc-young">👶 23歳未満の扶養家族がいるので、<b>一般（新）の上限が6万円</b>になります（令和8・9年分の特例、所得税のみ）</div>' : '';
+  const show = (id,v)=>{ const e=$(id); if (e) e.textContent = v>0 ? "→ 控除 ¥"+fmt(v) : ""; };
+  show("r-gN", L.g.ni); show("r-gO", L.g.oi); show("r-mN", L.m.ni); show("r-pN", L.p.ni); show("r-pO", L.p.oi);
+  $("s-g").textContent = L.g.it ? "¥"+fmt(L.g.it) : ""; $("s-m").textContent = L.m.it ? "¥"+fmt(L.m.it) : ""; $("s-p").textContent = L.p.it ? "¥"+fmt(L.p.it) : "";
+  $("lifeTotal").innerHTML = '<div class="lt-row"><span>所得税の控除額</span><b class="num">¥'+fmt(L.it)+'</b></div>'+
+    '<div class="lt-row sub"><span>住民税の控除額</span><b class="num">¥'+fmt(L.rt)+'</b></div>'+
+    (L.raw>120000 ? '<div class="lt-note">合計が12万円を超えたため、上限の12万円にしています</div>' : '')+
+    '<div class="lt-note">証明書の控除額の計算欄と同じ考え方です（新旧両方ある種類は有利な方を自動で選択）</div>';
+  const e = R.P.eqd;
+  $("eqHint").innerHTML = (S.prem.eq||S.prem.eqOld) ? '→ 地震保険料控除：<b>所得税 ¥'+fmt(e.it)+'</b> ／ 住民税 ¥'+fmt(e.rt)+'<br><small>火災保険料そのものは対象外です。</small>' :
+    '火災保険の「地震保険料」部分だけが対象です（火災保険料そのものは対象外）。所得税は全額（上限5万円）、住民税は半額（上限2.5万円）が控除になります。';
+}
+syncLifeMode();
+
+/* ---------- 複数の源泉徴収票 ---------- */
+const JOB_T = {prev:"前の勤務先（今の会社の年末調整で合算する）", prevSelf:"前の勤務先（退職後は働いていない／自分で確定申告）", side:"2か所目の給与（副業・掛け持ち）"};
+const JOB_H = {prev:"前職の源泉徴収票を今の会社に出せば、年末調整でまとめて精算されます。確定申告は不要なのでワンストップ特例も使えます。",
+  prevSelf:"年末調整されていないので、確定申告で税金を精算（多くの場合は還付）するのが一般的です。このツールは確定申告として計算します（ワンストップは使えません）。",
+  side:"2か所目の給与（＋給与以外の所得）が20万円を超えると確定申告が必要です。"};
+function renderJobs(){
+  $("jobList").innerHTML = S.jobs.map((j,i)=>
+    '<div class="job" data-i="'+i+'"><div class="job-h"><b>📄 ほかの源泉徴収票 '+(i+1)+'</b><button type="button" class="job-del" aria-label="削除">×</button></div>'+
+    '<select data-f="type" aria-label="種類">'+Object.entries(JOB_T).map(([k,v])=>'<option value="'+k+'"'+(j.type===k?' selected':'')+'>'+v+'</option>').join("")+'</select>'+
+    '<div class="job-g"><label><span>支払金額</span><input data-f="pay" class="num" type="text" inputmode="numeric" placeholder="例：2400000" value="'+(j.pay||"")+'"></label>'+
+    '<label><span>社会保険料等の金額</span><input data-f="sha" class="num" type="text" inputmode="numeric" placeholder="空欄で自動" value="'+(j.sha||"")+'"></label></div>'+
+    '<div class="hint">'+JOB_H[j.type]+'</div></div>').join("");
+  $("incomeLabel").textContent = S.jobs.length ? "今の勤務先の給与年収（額面・12月までの見込み）" : "あなたの給与年収（額面・2026年1〜12月の見込み）";
+}
+function renderJobSum(){
+  if (!R) return;
+  const P=R.P, el=$("jobSum");
+  el.innerHTML = P.jobs.length ? '<div class="jobsum">給与の合計 <b class="num">¥'+fmt(P.W)+'</b><small>（今の勤務先 ¥'+fmt(P.Wm)+'＋ほか ¥'+fmt(P.jobsPay)+'）で計算中</small></div>' : '';
+}
+$("addJob").addEventListener("click", ()=>{ if (S.jobs.length>=4) return toast("最大4枚までです"); S.jobs.push({type:"prev", pay:0, sha:0}); renderJobs(); update(); });
+$("jobList").addEventListener("click", e=>{ const d=e.target.closest(".job-del"); if(!d) return; S.jobs.splice(+d.closest(".job").dataset.i,1); renderJobs(); update(); });
+$("jobList").addEventListener("input", e=>{ const f=e.target.dataset.f; if(!f||f==="type") return; const i=+e.target.closest(".job").dataset.i; S.jobs[i][f]=parseSum(e.target.value); update(); });
+$("jobList").addEventListener("change", e=>{ if (e.target.dataset.f!=="type") return; const i=+e.target.closest(".job").dataset.i; S.jobs[i].type=e.target.value; renderJobs(); update(); });
+renderJobs();
+bindChips("loanChips","loan",null,syncLoan);
+$("kyosaiChips").addEventListener("click", e=>{
+  const b=e.target.closest(".chip"); if(!b) return;
+  S.kyosai=(S.kyosai||0)+(+b.dataset.add); $("kyosaiInput").value=S.kyosai; toast("＋¥"+fmt(+b.dataset.add)+" → 合計 ¥"+fmt(S.kyosai)); update();
+});
+
+function bindRange(id, key, mult, lbl, hintFn){
+  const r=$(id); r.value = S[key]/mult; setFill(r); $(lbl).textContent = r.value;
+  r.addEventListener("input", ()=>{ S[key]=(+r.value)*mult; setFill(r); $(lbl).textContent=r.value; hintFn&&hintFn(); update(); });
+  hintFn&&hintFn();
+}
+function spouseHint(){
+  const w=S.spouseW, s=kyuyoShotoku(w);
+  $("spouseHint").innerHTML = w<=1360000 ? '<span class="pill">配偶者控除</span> 年収136万円以下（令和8年は所得62万円以下）'
+    : s<=1330000 ? '<span class="pill warn">配偶者特別控除</span> 年収が上がるほど控除が段階的に減ります'
+    : '<span class="pill ng">控除なし</span> 配偶者の所得133万円超。上限は独身と同じ計算になります';
+}
+function childHint(){
+  const w=S.childW, u=univDed(w);
+  $("childHint").innerHTML = (u.kind==="特定扶養控除"?'<span class="pill">':u.it>0?'<span class="pill warn">':'<span class="pill ng">')+u.kind+'</span> 所得税'+man(u.it)+'万円・住民税'+man(u.rt)+'万円'+(S.kids.univ>1?'<br>2人目以降は扶養の範囲内として計算します':'');
+}
+bindRange("spouseRange","spouseW",10000,"spouseLbl",spouseHint);
+bindRange("childRange","childW",10000,"childLbl",childHint);
+
+/* ---------- 書類ガイド ---------- */
+const DOCS = {
+  gensen:{
+    svg:'<svg viewBox="0 0 340 236" class="docsvg" role="img" aria-label="源泉徴収票の見本図">'+
+      '<rect x="1" y="1" width="338" height="234" rx="6" fill="#fff" stroke="#c9d3e8"/>'+
+      '<text x="170" y="18" text-anchor="middle" font-size="11" font-weight="900" fill="#14213d">令和○年分 給与所得の源泉徴収票</text>'+
+      box(8,28,82,38,"種別","給料・賞与",0)+box(90,28,80,38,"支払金額","5,000,000",1)+box(170,28,82,38,"給与所得控除後","3,560,000",0)+box(252,28,80,38,"所得控除の合計","…",0)+
+      box(8,70,70,42,"控除対象配偶者","有",2)+box(78,70,74,42,"配偶者(特別)控除","380,000",2)+box(152,70,110,42,"扶養親族の数(特定/老人/他)","1 ／ 0 ／ 1",3)+box(262,70,70,42,"16歳未満扶養","1",4)+
+      box(8,116,84,38,"社会保険料等の金額","732,500",5)+box(92,116,80,38,"生命保険料の控除額","40,000",6)+box(172,116,80,38,"地震保険料","…",0)+box(252,116,80,38,"住宅借入金等控除額","…",-1)+
+      box(8,158,324,28,"（摘要）","",0)+box(8,190,170,38,"住宅借入金等特別控除可能額","39,300",7)+box(178,190,154,38,"居住開始年月日","…",0)+'</svg>',
+    rows:[[1,"支払金額","→ <b>給与年収</b>。ただし今年の見込みで（去年の票なら昇給・賞与の差を調整）"],
+      [2,"控除対象配偶者の有無・配偶者(特別)控除の額","→ 「有」や金額があれば <b>配偶者あり</b>"],
+      [3,"控除対象扶養親族の数","→ 「特定」は<b>19〜22歳</b>、「老人」は<b>70歳以上</b>、「その他」は<b>16〜18歳か23〜69歳</b>の欄へ"],
+      [4,"16歳未満扶養親族の数","→ <b>15歳以下の子</b>。上限にはほぼ影響しないので、迷ったら入れておけばOK"],
+      [5,"社会保険料等の金額","→ <b>社会保険料</b>。会社天引きのiDeCo・企業型DCはこの中に含まれます（右下の「内」の金額）"],
+      [6,"生命保険料の控除額","→ <b>生命保険料控除</b>の「控除額を選ぶ」に、この金額をそのまま入力"],
+      [7,"住宅借入金等特別控除可能額","→ <b>住宅ローン控除</b>。隣の「…控除の額」ではなく「可能額」の方を使います"]]},
+  shinkoku:{
+    svg:'',
+    rows:[["A","収入金額等（給与）","→ <b>給与年収</b>（今年の見込み）"],
+      ["B","所得金額等（事業・不動産・雑など）","→ もっと正確に「<b>給与以外の所得</b>」。売上ではなく所得"],
+      ["C","社会保険料控除","→ <b>社会保険料</b>（国民健康保険・国民年金もここ）"],
+      ["D","小規模企業共済等掛金控除","→ 内訳表の<b>「合計（控除額）」</b>をそのまま。例：840,000＋276,000＝<b>1,116,000</b>円"],
+      ["E","生命保険料控除・地震保険料控除","→ 内訳表の<b>「生命保険料控除額計」</b>（例：100,000円）を「控除額を選ぶ」へ。地震保険は支払額（例：28,200円）を入力"],
+      ["F","医療費控除","→ 控除額ではなく、<b>支払った医療費の合計</b>を入れてください"],
+      ["G","住宅借入金等特別控除","→ 「住宅借入金等特別控除」欄の<b>「特別控除可能額」</b>（例：39,300円）"],
+      ["!","確定申告をする人","→ ワンストップ特例は使えません。ふるさと納税も確定申告に含めます（ツールが自動で切り替えます）"]]},
+  meisai:{
+    svg:'',
+    rows:[["1","年収","1〜11月の「総支給額」の合計＋12月分＋冬の賞与（12月の明細に累計欄があれば便利）"],
+      ["2","社会保険料","健康保険＋厚生年金＋雇用保険（＋介護保険）の毎月の額×12＋賞与から引かれた分"],
+      ["3","iDeCo（給与天引き）","明細の控除欄にあれば、社会保険料とは別に<b>年額</b>を共済等掛金に"],
+      ["!","わからない欄","空欄でOK。年収から自動で推計します"]]},
+  none:{
+    svg:'',
+    rows:[["◎","最低限これだけ","<b>給与年収</b>と<b>家族構成</b>だけで目安は出ます"],
+      ["○","保険の証明書だけある","「生命保険料控除」→「証明書から計算」に保険料を入れれば、控除額は自動で計算します"],["○","できれば","iDeCo・共済の掛金、住宅ローン控除、医療費、前職の源泉徴収票があれば入れると精度が上がります"],
+      ["!","安全に寄付するなら","書類がない人ほど、結果に出る<b>「安全ライン」</b>までにしておくと安心です"]]}
+};
+function box(x,y,w,h,label,val,n){
+  const hl = n>0, dim = n<0;
+  return '<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(hl?'#fff1de':dim?'#f3f4f8':'#fff')+'" stroke="'+(hl?'#f4842a':'#c9d3e8')+'" stroke-width="'+(hl?2:1)+'"/>'+
+    '<text x="'+(x+4)+'" y="'+(y+11)+'" font-size="7.5" fill="'+(dim?'#a0a7b8':'#4c5366')+'" font-weight="700">'+label+'</text>'+
+    '<text x="'+(x+w-5)+'" y="'+(y+h-7)+'" text-anchor="end" font-size="10" font-weight="900" fill="'+(dim?'#a0a7b8':'#14213d')+'">'+val+'</text>'+
+    (hl?'<circle cx="'+(x+w-2)+'" cy="'+(y+2)+'" r="8" fill="#f4842a"/><text x="'+(x+w-2)+'" y="'+(y+5.5)+'" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">'+n+'</text>':'')+
+    (dim?'<line x1="'+(x+4)+'" y1="'+(y+h-4)+'" x2="'+(x+w-4)+'" y2="'+(y+16)+'" stroke="#e2554a" stroke-width="1.2" opacity=".5"/>':'')+'</g>';
+}
+function renderDoc(){
+  const d = DOCS[S.doc]||DOCS.gensen;
+  $("docBody").innerHTML = d.svg + '<ol class="docmap">'+d.rows.map(r=>'<li><span class="no">'+r[0]+'</span><div><b>'+r[1]+'</b><br>'+r[2]+'</div></li>').join("")+'</ol>'+
+    (S.doc==="gensen" ? '<p class="mini">※ 2026年分の源泉徴収票は年末〜1月に届きます。去年の票でも、家族構成・保険・ローンの欄はそのまま参考になります。<br>※ 斜線の欄（住宅借入金等特別控除の額）は使いません。</p>' : '');
+}
+
+
+$("age40").checked=S.age40; $("age40").addEventListener("change",e=>{S.age40=e.target.checked;update();});
+$("forceShinkoku").checked=S.forceShinkoku; $("forceShinkoku").addEventListener("change",e=>{S.forceShinkoku=e.target.checked;update();});
+function numBind(id,key){ const el=$(id); if (S[key]) el.value=S[key];
+  el.addEventListener("input",()=>{ const v=parseInt(el.value,10); S[key]= isNaN(v)||v<=0 ? ((key==="sha"||key==="shotokuwari")?null:0) : v; update(); }); }
+numBind("shaInput","sha"); numBind("medInput","medical"); numBind("shotokuwariInput","shotokuwari");
+numBind("kyosaiInput","kyosai"); numBind("loanInput","loanAmt"); numBind("otherInput","otherIncome");
+
+const dR=$("donatedRange");
+dR.addEventListener("input",()=>{ S.manual=+dR.value; update(); });
+document.querySelectorAll(".quick button").forEach(b=>b.addEventListener("click",()=>{
+  S.manual = b.dataset.add==="reset" ? 0 : Math.min(+dR.max, S.manual + (+b.dataset.add)); update();
+}));
+$("logForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const name=$("logName").value.trim()||"自治体"+(S.log.length+1), amt=parseInt($("logAmt").value,10);
+  if (!amt||amt<=0){ toast("金額を入力してください"); return; }
+  S.log.push({name, amt}); $("logName").value=""; $("logAmt").value=""; toast("記録しました"); update();
+});
+$("logList").addEventListener("click", e=>{ const b=e.target.closest("[data-del]"); if(!b) return; S.log.splice(+b.dataset.del,1); update(); });
+
+$("cntMinus").addEventListener("click",()=>{ if (S.log.length) return toast("寄付記録から自動カウント中です"); S.osCount=Math.max(1,S.osCount-1); update(); });
+$("cntPlus").addEventListener("click",()=>{ if (S.log.length) return toast("寄付記録から自動カウント中です"); S.osCount=Math.min(30,S.osCount+1); update(); });
+$("osList").addEventListener("click", e=>{ const li=e.target.closest("li"); if(!li) return; S.os[li.dataset.k]=!S.os[li.dataset.k]; renderOS(); save(); });
+
+function bindSeg(id,key,after){
+  const c=$(id); c.querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.dataset.v===S[key]));
+  c.addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return;
+    c.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); S[key]=b.dataset.v; after?after():update({fast:true}); });
+}
+bindSeg("chartSeg","chart",()=>{ renderChart(); save(); });
+bindSeg("basisSeg","basis"); bindSeg("styleSeg","style");
+$("genreBox").addEventListener("click", e=>{ const b=e.target.closest(".genre"); if(!b) return;
+  const g=b.dataset.g; S.fav = S.fav.includes(g) ? S.fav.filter(x=>x!==g) : S.fav.concat(g); renderGenres(); update(); });
+
+$("postBtn").addEventListener("click", ()=>{
+  const text = "令和8年改正対応のふるさと納税シミュレーターで計算したら、寄付上限は【約"+fmt(R.limit)+"円】でした！ #30日チャレンジ";
+  let u = "https://x.com/intent/tweet?text="+encodeURIComponent(text);
+  if (/^https?:/.test(location.href)) u += "&url="+encodeURIComponent(location.href.split("#")[0]);
+  window.open(u, "_blank", "noopener");
+});
+$("copyBtn").addEventListener("click", ()=>{
+  const famL = famText();
+  const txt = "【ふるさと納税 令和8年分 上限目安】\n給与年収"+fmt(R.P.W/10000)+"万円・"+famL+"\n寄付上限：約"+fmt(R.limit)+"円\n寄付済み："+fmt(donatedTotal())+"円／残り："+fmt(Math.max(0,R.limit-donatedTotal()))+"円\n手続き："+(R.route==="onestop"?"ワンストップ特例":"確定申告")+"\n※目安。12/31までに決済！";
+  const done = ()=>toast("結果をコピーしました");
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done)); else fallback(txt,done);
+});
+function fallback(t,cb){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");cb();}catch(e){toast("コピーできませんでした");} a.remove(); }
+
+/* sticky bar */
+if ("IntersectionObserver" in window){
+  new IntersectionObserver(es=>{ es.forEach(en=>{ const below = en.boundingClientRect.top < 0; $("sticky").classList.toggle("show", !en.isIntersecting && below); }); }).observe($("result"));
+}
+
+/* countdown */
+(function(){
+  const now=new Date(), y=now.getFullYear();
+  const end=new Date(y,11,31); const today=new Date(y,now.getMonth(),now.getDate());
+  const days=Math.round((end-today)/86400000);
+  if (now.getMonth()===11){
+    $("deadlineBadge").textContent = days===0 ? "今日が締切！" : "12/31まで あと"+days+"日";
+    $("deadlineTip").textContent = days===0 ? "今日が最終日です！ 決済完了まで確認を。" : "12月31日まで、あと"+days+"日。年末はサイトや決済が混み合うので、余裕をもって手続きしましょう。";
+  } else { $("deadlineBadge").textContent="12/31が締切"; }
+})();
+
+/* init */
+incR.value = S.income/10000; incN.value = S.income/10000; setFill(incR);
+syncFamilyFields(); syncLoan(); $("otherNote").classList.toggle("show", S.other==="yes");
+bindSeg("docSeg","doc",()=>{ renderDoc(); save(); }); renderDoc();
+if (S.kyosai) $("kyosaiInput").value=S.kyosai; if (S.loanAmt) $("loanInput").value=S.loanAmt; if (S.otherIncome) $("otherInput").value=S.otherIncome;
+renderGenres();
+update({silent:true, fast:true});
+})();
+</script>
+</body>
+</html>
